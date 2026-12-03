@@ -1,23 +1,27 @@
 # M.Tech AI/ML Projects
 
-This repository contains four reproducible academic project implementations:
+Four academic AI/ML implementations based on the project themes in my resume.
 
-1. Government Complaint Classification and Department Routing
-2. PhysioVision AI: Pose Estimation and Exercise Repetition Counting
-3. Evidence-Grounded Abstractive Text Summarization
-4. SMS Spam Detection with a Serverless Cloud Deployment Blueprint
+| Project | Core approach | Evaluation focus |
+|---|---|---|
+| 1. Government Complaint Classification | TF-IDF + Linear SVM, department routing | Accuracy, macro precision/recall/F1, confusion matrix |
+| 2. PhysioVision AI | MediaPipe Pose landmarks, joint angles, repetition state machine | Repetition-count MAE/error rate, landmark visibility |
+| 3. Evidence-Grounded Summarization | TF-IDF evidence selection + pretrained abstractive summarizer | ROUGE plus human factual-support review |
+| 4. SMS Spam Detection | TF-IDF + Logistic Regression, AWS Lambda/API Gateway blueprint | Accuracy, spam precision/recall/F1, confusion matrix |
 
-## Performance integrity
-The resume lists 94% reported accuracy for these projects. This repository does not assume that score is independently verified. Classification accuracy must be measured on a held-out, representative labelled dataset. Pose estimation and summarization require task-appropriate metrics; they should not be assigned a generic accuracy score. Never report synthetic-demo results as real-world performance.
+## Reproducibility and result integrity
 
-Each project will include source code, dataset instructions, evaluation, tests, and run documentation. See the individual project README files.
-M.Tech AI/ML Projects
+The resume lists 94% reported accuracy for these projects. This repository does **not** treat that number as independently verified. Results must be generated from the documented datasets and evaluation procedures. Synthetic demo data is for pipeline smoke tests only. Pose estimation and summarization require task-appropriate measures rather than a generic accuracy score.
 
-Four end-to-end projects:
+## Project folders
 
-1. Government Complaint Classification
-2. PhysioVision AI
-3. Evidence-Grounded Text Summarization
-4. SMS Spam Detection
+- `01-government-complaint-classification/`
+- `02-physiovision-ai/`
+- `03-evidence-grounded-summarization/`
+- `04-sms-spam-detection/`
 
-All model results will be evaluated using appropriate test data.
+Each folder contains its own README and run instructions. Start with the project README before installing dependencies.
+
+## Academic and responsible-use notes
+
+Use lawful datasets, remove personal information, cite dataset/model sources in reports, and include limitations. The rehabilitation prototype is not a medical device. The government routing model is decision support and requires human review. The AWS API blueprint uses IAM authorization.
