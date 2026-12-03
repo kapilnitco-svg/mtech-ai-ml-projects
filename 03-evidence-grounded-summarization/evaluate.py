@@ -14,6 +14,9 @@ def main():
     df = pd.read_csv(args.csv).dropna(subset=["article", "reference_summary"])
     if args.limit:
         df = df.head(args.limit)
+    if df.empty:
+        raise SystemExit("No valid evaluation rows found. CSV needs article and reference_summary columns.")
+
     scorer = rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL"], use_stemmer=True)
     scores = []
     for _, row in df.iterrows():
