@@ -25,3 +25,15 @@ Each folder contains its own README and run instructions. Start with the project
 ## Academic and responsible-use notes
 
 Use lawful datasets, remove personal information, cite dataset/model sources in reports, and include limitations. The rehabilitation prototype is not a medical device. The government routing model is decision support and requires human review. The AWS API blueprint uses IAM authorization.
+
+
+## Current measured benchmarks (2026-12-03)
+
+| Project | Dataset / held-out size | Key held-out results | Interpretation |
+|---|---|---|---|
+| Government complaint routing | NYC 311 benchmark; 179 test rows | Accuracy 93.85%; macro F1 95.39% | Macro F1 exceeds 94%; accuracy is slightly below 94%. US benchmark with complaint type + descriptor fields, not Indian free-form complaints. |
+| SMS spam detection | UCI SMS; 1,032 test rows | Accuracy 97.58%; spam precision 86.52%; spam recall 95.31%; spam F1 90.71%; macro F1 94.66% | Accuracy and macro F1 exceed 94%, but spam precision/F1 do not. |
+| PhysioVision AI | In progress | Not yet benchmarked | Must use repetition-count error/agreement and pose visibility, not generic classification accuracy. |
+| Evidence-grounded summarization | In progress | Not yet benchmarked | Must report ROUGE and factual-support/factuality measures, not generic accuracy. |
+
+These results are from automated GitHub Actions runs and are dataset-specific; they are not guarantees of real-world performance. Detailed methodology and artifact links are in the relevant project READMEs.
