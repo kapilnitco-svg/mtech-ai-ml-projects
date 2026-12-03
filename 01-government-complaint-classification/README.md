@@ -1,0 +1,33 @@
+# Government Complaint Classification and Department Routing
+
+A reproducible NLP classification baseline that assigns a citizen complaint to a department. The pipeline uses TF-IDF features and a Linear Support Vector Classifier, then reports held-out evaluation metrics.
+
+## Important
+The 94% figure in the resume is a reported target/reference, not a verified result from this repository. Do not claim it until it is reproduced on a representative, labelled, held-out dataset. The included demo-data generator creates synthetic examples only to verify that the pipeline runs; it is not suitable for performance claims.
+
+## Dataset format
+Place a CSV at `data/complaints.csv` with these columns:
+- `complaint_text`: complaint description
+- `department`: correct department label
+
+Use a lawful, de-identified dataset. Do not commit personal information or confidential citizen records.
+
+## Run
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python src/make_demo_data.py
+python src/train.py --data data/demo_complaints.csv --output artifacts
+python src/predict.py --text "Street lights are not working in our area" --model artifacts/complaint_model.joblib
+streamlit run app.py
+```
+
+For real evaluation, replace the demo CSV with your labelled dataset and run:
+```bash
+python src/train.py --data data/complaints.csv --output artifacts
+```
+
+## Evaluation
+The training script uses a stratified held-out test split and reports accuracy, macro precision, macro recall, macro F1, a classification report, and a confusion matrix. Check class balance and inspect errors before drawing conclusions.
