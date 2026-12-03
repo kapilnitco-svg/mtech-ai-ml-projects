@@ -26,3 +26,18 @@ sam build --use-container
 sam deploy --guided
 ```
 The trained `artifacts/spam_pipeline.joblib` must be included in the Lambda deployment package. The template uses IAM authorization; clients need signed AWS requests and appropriate execute-api permissions. Do not expose an unauthenticated public endpoint for this demo.
+
+
+## Verified benchmark result (GitHub Actions, 2026-12-03)
+
+The automated run parsed 5,574 records, removed 414 exact duplicates, and evaluated 5,160 unique messages using a stratified train/validation/test split (4,128 / 826 / 1,032). The decision threshold (0.42) was selected on the validation split only; the final metrics below are from the untouched test split.
+
+| Metric | Test result |
+|---|---:|
+| Accuracy | 97.58% |
+| Spam precision | 86.52% |
+| Spam recall | 95.31% |
+| Spam F1 | 90.71% |
+| Macro F1 | 94.66% |
+
+Accuracy and macro F1 exceed 94%, but spam precision and spam F1 do not. This trade-off means some legitimate messages are incorrectly flagged as spam; inspect the confusion matrix before deployment. The model artifact and confusion matrix are available in the [GitHub Actions evaluation artifact](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/47188715351/artifacts/15767481047).
