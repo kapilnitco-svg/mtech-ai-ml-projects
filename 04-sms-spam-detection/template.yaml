@@ -5,17 +5,19 @@ Description: IAM-protected SMS spam classification API
 Globals:
   Function:
     Timeout: 20
-    MemorySize: 1024
-    Runtime: python3.11
+    MemorySize: 2048
     Architectures:
       - x86_64
 
 Resources:
   SpamPredictionFunction:
     Type: AWS::Serverless::Function
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: .
+      DockerTag: python3.11-v1
     Properties:
-      CodeUri: .
-      Handler: lambda_function.lambda_handler
+      PackageType: Image
       Description: Classifies an SMS as spam or ham
       Events:
         Predict:
