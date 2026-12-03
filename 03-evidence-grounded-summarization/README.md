@@ -17,11 +17,11 @@ The first run downloads the configured Hugging Face model and may require substa
 1. Split the input into sentences.
 2. Rank sentences against the full document using TF-IDF cosine similarity.
 3. Return the top evidence sentences.
-4. Generate a length-controlled abstractive summary from the source text.
+4. Generate a length-controlled abstractive summary from the selected evidence sentences (the evidence shown is the actual generation input).
 5. Compute ROUGE when reference summaries are supplied to the evaluation script.
 
 ## Evidence and limitations
-TF-IDF evidence selection is a relevance heuristic, not proof that every generated claim is entailed by the source. ROUGE measures lexical overlap, not factual correctness. For a serious factual-consistency study, annotate claim-level support and evaluate with human review plus a validated entailment/factuality protocol. The 94% in the resume is not independently established by this implementation; do not report it as a measured result without a reproducible evaluation.
+TF-IDF evidence selection is a relevance heuristic, not proof that every generated claim is entailed by the source. The generator is given only the selected evidence sentences, but this still does not guarantee factual consistency. ROUGE measures lexical overlap, not factual correctness. For a serious factual-consistency study, annotate claim-level support and evaluate with human review plus a validated entailment/factuality protocol. The 94% in the resume is not independently established by this implementation; do not report it as a measured result without a reproducible evaluation.
 
 ## Evaluate
 Prepare a CSV with `article` and `reference_summary` columns:
