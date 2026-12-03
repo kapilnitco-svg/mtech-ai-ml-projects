@@ -45,3 +45,17 @@ pip install -r requirements.txt
 python src/download_nyc_311.py
 python src/train.py --data data/complaints.csv
 ```
+
+
+## Verified benchmark result (GitHub Actions, 2026-12-03)
+
+The automated benchmark downloaded 714 cleaned labelled examples across 14 NYC agencies, then used a stratified split (535 train / 179 test). Held-out results:
+
+| Metric | Test result |
+|---|---:|
+| Accuracy | 93.85% |
+| Macro precision | 96.08% |
+| Macro recall | 95.32% |
+| Macro F1 | 95.39% |
+
+The accuracy is below the 94% target by 0.15 percentage points; macro F1 exceeds 94%. These are results on this small US benchmark only, not Indian-government performance. The input combines published complaint type and descriptor fields, so it does not establish equivalent performance on free-form citizen narratives. The model artifact and confusion matrix are available in the [GitHub Actions evaluation artifact](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/47188715351/artifacts/15766896462).
