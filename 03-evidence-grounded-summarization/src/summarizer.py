@@ -1,4 +1,4 @@
-"""Abstractive summarization with accompanying extractive evidence."""
+"""Abstractive summary generated from selected source evidence."""
 from functools import lru_cache
 from transformers import pipeline
 from src.evidence import select_evidence
@@ -15,12 +15,20 @@ def summarize(text, model_name="sshleifer/distilbart-cnn-12-6",
         raise ValueError("Input text must not be empty")
     if min_length >= max_length:
         raise ValueError("min_length must be less than max_length")
+    evidence = select_evidence(text, evidence_count)
+    if not evidence:
+        raise ValueError("No source sentences were available for summarization")
+
+    # Generate from the selected source sentences rather than the entire
+    # document. This makes the displayed evidence the actual model input.
+    evidence_text = " ".join(evidence)
     generator = get_pipeline(model_name)
-    result = generator(text.strip(), max_length=max_length,
+    result = generator(evidence_text, max_length=max_length,
                        min_length=min_length, do_sample=False,
                        truncation=True)
     return {
         "summary": result[0]["summary_text"],
-        "evidence_sentences": select_evidence(text, evidence_count),
+        "evidence_sentences": evidence,
         "model": model_name,
+        "generation_input": "selected_evidence_sentences",
     }
