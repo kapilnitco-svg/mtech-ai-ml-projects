@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: IAM-protected SMS spam classification API
+
+Globals:
+  Function:
+    Timeout: 20
+    MemorySize: 1024
+    Runtime: python3.11
+    Architectures:
+      - x86_64
+
+Resources:
+  SpamPredictionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda_function.lambda_handler
+      Description: Classifies an SMS as spam or ham
+      Events:
+        Predict:
+          Type: Api
+          Properties:
+            Path: /predict
+            Method: post
+            RestApiId: !Ref SpamApi
+
+  SpamApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Auth:
+        DefaultAuthorizer: AWS_IAM
+
+Outputs:
+  PredictApiUrl:
+    Description: POST JSON body {"message":"your SMS"} using AWS_IAM signed request
+    Value: !Sub "https://${SpamApi}.execute-api.${AWS::Region}.amazonaws.com/prod/predict"
