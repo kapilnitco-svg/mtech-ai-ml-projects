@@ -76,3 +76,20 @@ jobs:
           path: |
             04-sms-spam-detection/artifacts/metrics.json
             04-sms-spam-detection/artifacts/confusion_matrix.png
+
+  complaint-model-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r 01-government-complaint-classification/requirements.txt
+      - run: cd 01-government-complaint-classification && python src/download_nyc_311.py && python src/train.py --data data/complaints.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complaint-routing-evaluation
+          path: |
+            01-government-complaint-classification/artifacts/metrics.json
+            01-government-complaint-classification/artifacts/confusion_matrix.png
