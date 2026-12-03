@@ -31,3 +31,17 @@ python src/train.py --data data/complaints.csv --output artifacts
 
 ## Evaluation
 The training script uses a stratified held-out test split and reports accuracy, macro precision, macro recall, macro F1, a classification report, and a confusion matrix. Check class balance and inspect errors before drawing conclusions.
+
+
+## Public benchmark dataset (added)
+
+Run `python src/download_nyc_311.py` to retrieve up to 50,000 public NYC 311 service requests from NYC Open Data. The script prepares `data/complaints.csv` with `complaint_text` and `department` columns for the existing training script.
+
+**Important interpretation:** this is a United States benchmark, not Indian government data. Its available text fields are the published complaint type and descriptor, and the target is the responding NYC agency. This is a useful routing benchmark but is not identical to routing raw citizen-written narratives. The dataset documentation says records contain service request details and responding agency, and do not reveal customer personally identifying information.
+
+Run:
+```bash
+pip install -r requirements.txt
+python src/download_nyc_311.py
+python src/train.py --data data/complaints.csv
+```
