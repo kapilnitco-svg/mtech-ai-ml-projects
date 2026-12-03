@@ -59,3 +59,20 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection
+
+  sms-model-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r 04-sms-spam-detection/requirements.txt
+      - run: cd 04-sms-spam-detection && python src/download_data.py && python src/train.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sms-spam-evaluation
+          path: |
+            04-sms-spam-detection/artifacts/metrics.json
+            04-sms-spam-detection/artifacts/confusion_matrix.png
