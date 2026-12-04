@@ -1,0 +1,56 @@
+# Project Roadmap
+
+This roadmap tracks implementation and validation work. A milestone is marked complete only after the code and its evidence have been checked.
+
+## 1. Government Complaint Classification
+
+- [x] Build TF-IDF + Linear SVM baseline.
+- [x] Evaluate on a held-out NYC 311 benchmark split.
+- [x] Publish accuracy, macro precision, recall, F1, and confusion matrix artifact.
+- [ ] Compare candidate models using training/validation data only.
+- [ ] Evaluate on a representative, de-identified Indian complaint dataset before making India-specific claims.
+- [ ] Add confidence/low-confidence handling and human-review guidance.
+
+## 2. PhysioVision AI
+
+- [x] Implement MediaPipe pose landmark and joint-angle prototype.
+- [x] Implement repetition state-machine logic for supported exercises.
+- [x] Inspect REHAB26-ViewAngles metadata.
+- [ ] Validate sequence-to-annotation alignment.
+- [ ] Create participant-independent train/validation/test evaluation.
+- [ ] Report repetition-count MAE/error, agreement, landmark visibility, and exercise classification metrics.
+- [ ] Document camera, lighting, occlusion, and dataset-size limitations.
+
+## 3. Evidence-Grounded Summarization
+
+- [x] Align chunking, MiniLM embedding, FAISS retrieval, and BART generation with the supplied FACS paper.
+- [x] Add lexical evidence-overlap confidence and threshold warning.
+- [x] Add automated evidence tests.
+- [ ] Complete the CNN/DailyMail benchmark run and archive metrics.
+- [ ] Reproduce hallucination detection only with a documented, labelled evaluation set and protocol.
+- [ ] Compare lexical confidence with claim-level human annotation or a validated factuality measure.
+- [ ] Document that the simulated reward is not a trained reinforcement-learning model.
+
+## 4. SMS Spam Detection
+
+- [x] Prepare UCI SMS data and remove exact duplicates.
+- [x] Train TF-IDF + Logistic Regression baseline.
+- [x] Select threshold on validation data and report untouched test metrics.
+- [x] Add AWS SAM Lambda/API Gateway deployment blueprint and tests.
+- [ ] Add deployment instructions with least-privilege IAM policy examples.
+- [ ] Validate a deployed endpoint only after explicit AWS setup and approval.
+- [ ] Add monitoring guidance for drift and false-positive review.
+
+## Repository-wide quality
+
+- [x] Separate project folders and setup instructions.
+- [x] Add GitHub Actions smoke checks and selected evaluation jobs.
+- [x] Document measured results separately from paper-reported results.
+- [ ] Add a consistent citation file for datasets and pretrained models.
+- [ ] Add reproducible environment/version locking for each project.
+- [ ] Add concise architecture diagrams and demo screenshots where appropriate.
+- [ ] Review accessibility, privacy, licence, and security notes before public demos.
+
+## Reporting rule
+
+Never invent metrics or tune against the final test set. Report dataset, split strategy, sample count, metric definition, and limitations alongside every result.
