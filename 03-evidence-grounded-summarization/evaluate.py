@@ -1,19 +1,19 @@
-"""Evaluate generated summaries with ROUGE and save reproducible JSON metrics."""
+"""Evaluate the paper-aligned FACS pipeline on ROUGE and lexical confidence."""
 import argparse
 import json
 from pathlib import Path
 
 import pandas as pd
 from rouge_score import rouge_scorer
-from src.summarizer import summarize
+from src.summarizer import DEFAULT_MODEL, summarize
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv", required=True)
-    parser.add_argument("--model", default="sshleifer/distilbart-cnn-12-6")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--output", default="artifacts/rouge_metrics.json")
+    parser.add_argument("--output", default="artifacts/facs_evaluation.json")
     args = parser.parse_args()
 
     df = pd.read_csv(args.csv).dropna(subset=["article", "reference_summary"])
@@ -27,24 +27,34 @@ def main():
         metric: {"precision": 0.0, "recall": 0.0, "fmeasure": 0.0}
         for metric in ["rouge1", "rouge2", "rougeL"]
     }
+    confidence_scores = []
+    warning_count = 0
     for _, row in df.iterrows():
-        generated = summarize(str(row.article), model_name=args.model)["summary"]
-        scores = scorer.score(str(row.reference_summary), generated)
+        result = summarize(str(row.article), model_name=args.model)
+        scores = scorer.score(str(row.reference_summary), result["summary"])
         for metric, values in scores.items():
             for key in ("precision", "recall", "fmeasure"):
                 totals[metric][key] += float(getattr(values, key))
+        confidence_scores.append(float(result["confidence_score"]))
+        warning_count += int(bool(result["warning"]))
 
     metrics = {
         "dataset": "CNN/DailyMail 3.0.0 test split sample",
         "model": args.model,
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "evaluated_examples": int(len(df)),
         "rouge_average": {
             metric: {key: value / len(df) for key, value in values.items()}
             for metric, values in totals.items()
         },
+        "lexical_confidence": {
+            "mean_percent": sum(confidence_scores) / len(confidence_scores),
+            "below_60_percent_warning_count": warning_count,
+            "warning_rate": warning_count / len(confidence_scores),
+        },
         "interpretation": (
-            "ROUGE measures lexical overlap with reference summaries; "
-            "it is not a factual-consistency or semantic-faithfulness score."
+            "ROUGE measures lexical overlap with reference summaries. The confidence "
+            "score is the paper's word-overlap heuristic, not validated factual accuracy."
         ),
     }
     output = Path(args.output)
