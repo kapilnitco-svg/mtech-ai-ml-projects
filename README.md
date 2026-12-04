@@ -1,97 +1,90 @@
-# M.Tech AI/ML Projects
+# M.Tech AI/ML Portfolio
 
-This repository contains four academic AI/ML projects being developed and validated one by one.
+<p align="center">
+  <strong>Four practical machine-learning projects — built, tested, and documented incrementally.</strong>
+</p>
 
-## Project 1 — Government Complaint Classification and Department Routing
+<p align="center">
+  <a href="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml"><img src="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml/badge.svg?branch=main" alt="Project checks"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-blue?logo=python" alt="Python 3.10 and 3.11">
+  <img src="https://img.shields.io/badge/Focus-AI%20%7C%20ML%20%7C%20NLP%20%7C%20CV-informational" alt="AI ML NLP Computer Vision">
+</p>
 
-**Implementation completed so far**
-- Cleaned and prepared the NYC 311 complaint benchmark using complaint type and descriptor fields.
-- Built a text classification pipeline using TF-IDF features and a Linear Support Vector Classifier.
-- Added department/category prediction and evaluation outputs.
-- Added automated repository checks.
+## About this repository
 
-**Verified held-out results**
-- Test examples: 179
-- Accuracy: **93.85%**
-- Macro precision: **96.08%**
-- Macro recall: **95.32%**
-- Macro F1: **95.39%**
+This repository brings together four M.Tech AI/ML project implementations. Each project has its own source code, setup instructions, evaluation approach, and limitations. The aim is to make the work understandable, reproducible, and suitable for technical review—not just to display a headline accuracy number.
 
-**Current status:** Core classifier and evaluation are implemented; automated checks passed. Accuracy is slightly below 94%. This is a US 311 structured-field benchmark, not an Indian government free-form complaint dataset.
+## Project portfolio
 
-Project folder: [01-government-complaint-classification](01-government-complaint-classification/)
-
-## Project 2 — PhysioVision AI: Pose Estimation and Exercise Repetition Counting
-
-**Implementation completed so far**
-- Set up the MediaPipe Pose-based prototype approach.
-- Implemented joint-angle and repetition-state-machine logic.
-- Identified the REHAB26-ViewAngles research dataset and inspected its metadata.
-- Added dataset-inspection and unit-test checks.
-
-**Verified status**
-- Dataset metadata contains 1,665 annotated repetitions across 3 exercises and 5 participants.
-- Metadata inspection and unit tests passed.
-- A participant-independent model evaluation has **not** yet been completed.
-
-**Next validation:** Evaluate repetition-count MAE/error and pose-landmark visibility using participant-independent splits. Do not describe this as 94% accuracy.
-
-Project folder: [02-physiovision-ai](02-physiovision-ai/)
-
-## Project 3 — Evidence-Grounded Factual and Controllable Text Summarization
-
-**Implementation completed so far**
-- Reviewed the supplied FACS research-paper method.
-- Updated the implementation to use 250-character chunks with 50-character overlap.
-- Added Sentence-Transformers MiniLM embeddings and FAISS top-5 evidence retrieval.
-- Aligned the generator with BART-large-CNN and configurable generation length.
-- Added lexical evidence-overlap confidence, a 60% warning threshold, and an explicitly simulated reward indicator.
-- Updated the command-line app, evaluation script, dependencies, and project documentation.
-- Added automated evidence-test checks.
-
-**What is and is not verified**
-- The paper reports 95% overall accuracy (190/200) and 94% hallucination-detection accuracy (47/50). These are **paper-reported figures**, not results independently reproduced by this repository.
-- The repository's updated CNN/DailyMail summarization benchmark is still being executed in GitHub Actions. Its reproduced ROUGE/confidence results are pending.
-- The reward indicator is not a trained reinforcement-learning agent.
-
-**Next validation:** Finish the benchmark and report ROUGE and evidence-confidence measures separately. A 94% hallucination-detection result requires a properly labelled evaluation set.
-
-Project folder: [03-evidence-grounded-summarization](03-evidence-grounded-summarization/)
-
-## Project 4 — SMS Spam Detection with Proposed Serverless Deployment
-
-**Implementation completed so far**
-- Prepared the UCI SMS Spam Collection and removed exact duplicate messages.
-- Built a TF-IDF + Logistic Regression classifier.
-- Selected the classification threshold using validation data.
-- Added an AWS Lambda/API Gateway serverless deployment blueprint.
-- Added model evaluation and Lambda tests.
-
-**Verified held-out results**
-- Test examples: 1,032
-- Accuracy: **97.58%**
-- Spam precision: **86.52%**
-- Spam recall: **95.31%**
-- Spam F1: **90.71%**
-- Macro F1: **94.66%**
-
-**Current status:** Classifier evaluation and Lambda tests passed. The AWS deployment is a proposed blueprint; do not claim it is deployed to a live AWS account.
-
-Project folder: [04-sms-spam-detection](04-sms-spam-detection/)
-
-## Overall progress
-
-| Project | Implementation | Automated validation | Main result status |
+| # | Project | Main technologies | Current status |
 |---|---|---|---|
-| 1. Complaint classification | Core model complete | Passed | Held-out metrics verified |
-| 2. PhysioVision AI | Prototype and dataset inspection | Passed | Full participant-independent evaluation pending |
-| 3. Evidence-grounded summarization | Paper-aligned FACS implementation | Evidence tests passed; benchmark running | Reproduced benchmark pending |
-| 4. SMS spam detection | Core model and deployment blueprint complete | Passed | Held-out metrics verified |
+| 01 | [Government Complaint Classification](01-government-complaint-classification/) | Python, scikit-learn, TF-IDF, Linear SVM, Streamlit | Core model evaluated |
+| 02 | [PhysioVision AI](02-physiovision-ai/) | Python, MediaPipe Pose, OpenCV, joint-angle logic | Prototype and dataset inspection |
+| 03 | [Evidence-Grounded Summarization](03-evidence-grounded-summarization/) | Python, Sentence Transformers, MiniLM, FAISS, BART, ROUGE | Paper-aligned implementation; benchmark validation pending |
+| 04 | [SMS Spam Detection](04-sms-spam-detection/) | Python, scikit-learn, TF-IDF, Logistic Regression, AWS SAM | Model evaluated; deployment blueprint |
 
-## Reproducibility and responsible-use notes
+## Verified evaluation snapshot
 
-- Results are dataset-specific and are not guarantees of real-world performance.
-- The resume's 94% figure is not automatically assigned to every project. Only measured results are reported as verified.
-- Paper-reported results are kept separate from repository-reproduced results.
-- The rehabilitation prototype is not a medical device. The complaint-routing model is decision support and requires human review.
-- Cite datasets and pretrained models in academic reports, respect their licenses, and avoid publishing personal data.
+The following are measured repository results on the stated held-out datasets. They are not promises of performance on other populations or datasets.
+
+| Project | Evaluation data | Verified results |
+|---|---|---|
+| Complaint classification | NYC 311 benchmark; 179 test rows | Accuracy **93.85%**; macro F1 **95.39%** |
+| SMS spam detection | UCI SMS; 1,032 test rows | Accuracy **97.58%**; spam precision **86.52%**; spam recall **95.31%**; spam F1 **90.71%**; macro F1 **94.66%** |
+| PhysioVision AI | REHAB26-ViewAngles metadata inspected | Full participant-independent model evaluation pending |
+| Evidence-grounded summarization | CNN/DailyMail sample | Updated FACS benchmark pending; paper-reported scores are not repository-reproduced scores |
+
+### Important interpretation
+
+- Complaint classification uses published NYC complaint type/descriptor fields and agency labels. It is a US benchmark, not an evaluation on Indian free-form government complaints.
+- The SMS model's accuracy and macro F1 exceed 94%, but spam precision and spam F1 are lower. Review the confusion matrix and error costs before use.
+- PhysioVision should be evaluated with repetition-count error, agreement, and landmark visibility—not a generic accuracy claim. It is an educational prototype, not a medical device.
+- The FACS paper reports **94% hallucination-detection accuracy** on a separate 50-sample evaluation and **95% overall accuracy** on 200 samples. These are paper-reported values; they are not yet independently reproduced here. ROUGE is not accuracy, and lexical overlap confidence is not proof of factual correctness.
+
+## Repository structure
+
+```text
+mtech-ai-ml-projects/
+├── 01-government-complaint-classification/
+├── 02-physiovision-ai/
+├── 03-evidence-grounded-summarization/
+├── 04-sms-spam-detection/
+├── .github/workflows/
+│   └── smoke-checks.yml
+└── docs/
+    └── ROADMAP.md
+```
+
+## Getting started
+
+1. Open the project folder you want to explore.
+2. Read its README for prerequisites, dataset notes, and commands.
+3. Create a virtual environment and install that project's `requirements.txt`.
+4. Run the documented example or tests.
+5. Check the evaluation section before interpreting results.
+
+Each project has separate dependencies; avoid installing all requirements into one shared environment.
+
+## Quality and reproducibility
+
+- GitHub Actions runs syntax checks, unit tests, and selected dataset/model evaluation jobs.
+- Test splits are kept separate from training and validation where documented.
+- Demo/synthetic data is used only for pipeline checks, never as evidence of real-world performance.
+- Dataset and pretrained-model licences must be respected.
+- Do not commit credentials, API keys, personal data, or confidential records.
+
+## Roadmap
+
+See [the project roadmap](docs/ROADMAP.md) for the next implementation and validation milestones.
+
+## Maintainer
+
+**Kapil Nandagiri**  
+M.Tech Computer Science | AI/ML Projects
+
+- GitHub: [@kapilnitco-svg](https://github.com/kapilnitco-svg)
+- Repository: [mtech-ai-ml-projects](https://github.com/kapilnitco-svg/mtech-ai-ml-projects)
+
+---
+
+*Academic portfolio project. Results are dataset-specific; review each project's limitations before reuse.*
