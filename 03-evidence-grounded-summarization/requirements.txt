@@ -1,5 +1,8 @@
 transformers>=4.44,<5
 torch>=2.2
+sentence-transformers>=3.0,<6
+faiss-cpu>=1.8,<2
+numpy>=1.26,<3
 scikit-learn>=1.5,<2
 nltk>=3.9,<4
 rouge-score>=0.1.2,<0.2
