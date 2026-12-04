@@ -110,3 +110,16 @@ jobs:
         with:
           name: summarization-rouge-evaluation
           path: 03-evidence-grounded-summarization/artifacts/rouge_metrics.json
+
+  physiovision-dataset-inspection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: cd 02-physiovision-ai && python src/inspect_rehab26.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physiovision-rehab26-metadata
+          path: 02-physiovision-ai/artifacts/rehab26_metadata.json
