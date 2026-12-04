@@ -6,6 +6,7 @@ import argparse
 import json
 
 import joblib
+import numpy as np
 
 
 def predict_with_margin(model, text: str) -> dict:
@@ -21,15 +22,16 @@ def predict_with_margin(model, text: str) -> dict:
     }
 
     if hasattr(model, "decision_function"):
-        scores = model.decision_function([cleaned])
-        # LinearSVC returns one score for binary classification and one per
-        # class for multiclass classification.
-        values = scores[0]
-        if getattr(values, "ndim", 0) == 0:
-            margin = abs(float(values))
+        scores = np.asarray(model.decision_function([cleaned]))
+        # Binary LinearSVC returns one signed score; multiclass returns one
+        # score per class. The gap between the two largest class scores is a
+        # useful separation measure for multiclass predictions.
+        values = scores.reshape(-1)
+        if values.size == 1:
+            margin = abs(float(values[0]))
         else:
-            ordered = sorted((float(value) for value in values), reverse=True)
-            margin = ordered[0] if len(ordered) == 1 else ordered[0] - ordered[1]
+            ordered = np.sort(values)[::-1]
+            margin = float(ordered[0] - ordered[1])
         result["decision_margin"] = round(margin, 6)
     return result
 
