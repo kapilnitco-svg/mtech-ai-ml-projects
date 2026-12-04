@@ -1,4 +1,4 @@
-"""Inspect the small REHAB26 annotation file without downloading video archives."""
+"""Inspect a small REHAB26 annotation file without downloading video archives."""
 import csv
 import json
 from pathlib import Path
@@ -10,7 +10,8 @@ URL = "https://zenodo.org/api/records/23018128/files/Segmentation.csv/content"
 def main():
     with urlopen(URL, timeout=60) as response:
         raw = response.read().decode("utf-8-sig")
-    rows = list(csv.DictReader(raw.splitlines()))
+    # REHAB26 Segmentation.csv is semicolon-delimited, not comma-delimited.
+    rows = list(csv.DictReader(raw.splitlines(), delimiter=";"))
     if not rows:
         raise SystemExit("REHAB26 Segmentation.csv was empty or could not be parsed")
 
