@@ -30,7 +30,7 @@ python src/train.py --data data/complaints.csv --output artifacts
 ```
 
 ## Evaluation
-The training script uses a stratified held-out test split and reports accuracy, macro precision, macro recall, macro F1, a classification report, and a confusion matrix. Check class balance and inspect errors before drawing conclusions.
+The training script uses a stratified held-out test split and reports accuracy, macro precision, macro recall, macro F1, a classification report, and a confusion matrix. Check class balance and inspect errors before drawing conclusions. The prediction CLI and Streamlit demo also show the SVM decision margin. This is a relative model score, **not a probability or calibrated confidence**. Empty complaint input is rejected, and the interface explicitly requires human review.
 
 
 ## Public benchmark dataset (added)
