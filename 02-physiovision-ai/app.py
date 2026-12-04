@@ -1,7 +1,9 @@
 """Real-time pose estimation and repetition-counting demo."""
 import argparse
+
 import cv2
 import mediapipe as mp
+
 from src.angles import calculate_angle
 from src.counter import RepCounter
 
@@ -13,8 +15,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="0", help="webcam index (0) or video path")
     parser.add_argument("--exercise", choices=["curl", "squat"], default="curl")
-    parser.add_argument("--low", type=float, default=55)
-    parser.add_argument("--high", type=float, default=155)
+    # None lets RepCounter choose exercise-specific calibrated starting values.
+    parser.add_argument("--low", type=float, default=None)
+    parser.add_argument("--high", type=float, default=None)
     args = parser.parse_args()
     source = int(args.source) if args.source.isdigit() else args.source
     cap = cv2.VideoCapture(source)
@@ -36,13 +39,17 @@ def main():
             if results.pose_landmarks:
                 lm = results.pose_landmarks.landmark
                 if args.exercise == "curl":
-                    ids = [POSE.PoseLandmark.RIGHT_SHOULDER,
-                           POSE.PoseLandmark.RIGHT_ELBOW,
-                           POSE.PoseLandmark.RIGHT_WRIST]
+                    ids = [
+                        POSE.PoseLandmark.RIGHT_SHOULDER,
+                        POSE.PoseLandmark.RIGHT_ELBOW,
+                        POSE.PoseLandmark.RIGHT_WRIST,
+                    ]
                 else:
-                    ids = [POSE.PoseLandmark.RIGHT_HIP,
-                           POSE.PoseLandmark.RIGHT_KNEE,
-                           POSE.PoseLandmark.RIGHT_ANKLE]
+                    ids = [
+                        POSE.PoseLandmark.RIGHT_HIP,
+                        POSE.PoseLandmark.RIGHT_KNEE,
+                        POSE.PoseLandmark.RIGHT_ANKLE,
+                    ]
                 points = [(lm[i.value].x, lm[i.value].y) for i in ids]
                 visibility = min(lm[i.value].visibility for i in ids)
                 if visibility >= 0.5:
