@@ -6,6 +6,7 @@ import mediapipe as mp
 
 from src.angles import calculate_angle
 from src.counter import RepCounter
+from src.visibility import choose_visible_side
 
 POSE = mp.solutions.pose
 DRAW = mp.solutions.drawing_utils
@@ -39,20 +40,33 @@ def main():
             if results.pose_landmarks:
                 lm = results.pose_landmarks.landmark
                 if args.exercise == "curl":
-                    ids = [
+                    left_ids = [
+                        POSE.PoseLandmark.LEFT_SHOULDER,
+                        POSE.PoseLandmark.LEFT_ELBOW,
+                        POSE.PoseLandmark.LEFT_WRIST,
+                    ]
+                    right_ids = [
                         POSE.PoseLandmark.RIGHT_SHOULDER,
                         POSE.PoseLandmark.RIGHT_ELBOW,
                         POSE.PoseLandmark.RIGHT_WRIST,
                     ]
                 else:
-                    ids = [
+                    left_ids = [
+                        POSE.PoseLandmark.LEFT_HIP,
+                        POSE.PoseLandmark.LEFT_KNEE,
+                        POSE.PoseLandmark.LEFT_ANKLE,
+                    ]
+                    right_ids = [
                         POSE.PoseLandmark.RIGHT_HIP,
                         POSE.PoseLandmark.RIGHT_KNEE,
                         POSE.PoseLandmark.RIGHT_ANKLE,
                     ]
-                points = [(lm[i.value].x, lm[i.value].y) for i in ids]
-                visibility = min(lm[i.value].visibility for i in ids)
-                if visibility >= 0.5:
+                left_visibility = min(lm[i.value].visibility for i in left_ids)
+                right_visibility = min(lm[i.value].visibility for i in right_ids)
+                side = choose_visible_side(left_visibility, right_visibility)
+                if side is not None:
+                    ids = left_ids if side == "left" else right_ids
+                    points = [(lm[i.value].x, lm[i.value].y) for i in ids]
                     angle = calculate_angle(*points)
                     counter.update(angle)
                 DRAW.draw_landmarks(display, results.pose_landmarks, POSE.POSE_CONNECTIONS)
