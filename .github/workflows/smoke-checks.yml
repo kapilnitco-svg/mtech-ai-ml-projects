@@ -93,3 +93,20 @@ jobs:
           path: |
             01-government-complaint-classification/artifacts/metrics.json
             01-government-complaint-classification/artifacts/confusion_matrix.png
+
+  summarization-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r 03-evidence-grounded-summarization/requirements.txt
+      - run: cd 03-evidence-grounded-summarization && python src/download_benchmark.py --limit 30
+      - run: cd 03-evidence-grounded-summarization && python evaluate.py --csv data/cnn_dailymail_sample.csv --limit 30 --output artifacts/rouge_metrics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summarization-rouge-evaluation
+          path: 03-evidence-grounded-summarization/artifacts/rouge_metrics.json
