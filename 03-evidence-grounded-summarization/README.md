@@ -28,3 +28,14 @@ Prepare a CSV with `article` and `reference_summary` columns:
 ```bash
 python evaluate.py --csv data/evaluation.csv --limit 50
 ```
+
+
+## Reproducible public benchmark
+
+The repository includes a downloader for a small sample of the CNN/DailyMail 3.0.0 test split and a script that records ROUGE-1, ROUGE-2, and ROUGE-L precision/recall/F1 as JSON:
+```bash
+pip install -r requirements.txt
+python src/download_benchmark.py --limit 30
+python evaluate.py --csv data/cnn_dailymail_sample.csv --limit 30
+```
+The GitHub Actions workflow runs this benchmark on 30 examples and uploads the resulting metrics as an artifact. The sample is fetched at run time; raw articles are not committed to this repository. ROUGE is only a lexical-overlap measure. It does not establish factual consistency or semantic faithfulness; claim-level support still requires a separate validated evaluation and human review. The 94% figure in the resume remains unverified for this project.
