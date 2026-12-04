@@ -45,3 +45,28 @@ def test_invalid_threshold_order_is_rejected():
         assert "lower" in str(exc)
     else:
         raise AssertionError("Invalid threshold order should raise ValueError")
+
+
+from src.visibility import choose_visible_side
+
+
+def test_visibility_selects_side_with_better_landmarks():
+    assert choose_visible_side(0.92, 0.65) == "left"
+    assert choose_visible_side(0.55, 0.88) == "right"
+
+
+def test_visibility_rejects_both_unreliable_sides():
+    assert choose_visible_side(0.2, 0.49) is None
+
+
+def test_visibility_tie_prefers_right_side():
+    assert choose_visible_side(0.8, 0.8) == "right"
+
+
+def test_visibility_threshold_is_validated():
+    try:
+        choose_visible_side(0.8, 0.9, minimum=1.5)
+    except ValueError as exc:
+        assert "between 0 and 1" in str(exc)
+    else:
+        raise AssertionError("Invalid visibility threshold should raise ValueError")
