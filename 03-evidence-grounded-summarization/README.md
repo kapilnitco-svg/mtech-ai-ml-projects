@@ -39,3 +39,16 @@ python src/download_benchmark.py --limit 30
 python evaluate.py --csv data/cnn_dailymail_sample.csv --limit 30
 ```
 The GitHub Actions workflow runs this benchmark on 30 examples and uploads the resulting metrics as an artifact. The sample is fetched at run time; raw articles are not committed to this repository. ROUGE is only a lexical-overlap measure. It does not establish factual consistency or semantic faithfulness; claim-level support still requires a separate validated evaluation and human review. The 94% figure in the resume remains unverified for this project.
+
+
+## Initial measured benchmark (GitHub Actions, 2026-12-04)
+
+The first automated run evaluated 30 examples from the CNN/DailyMail 3.0.0 test split using `sshleifer/distilbart-cnn-12-6` and the current evidence-selection pipeline. Mean ROUGE F1 scores:
+
+| Metric | F1 |
+|---|---:|
+| ROUGE-1 | 31.14% |
+| ROUGE-2 | 11.33% |
+| ROUGE-L | 22.91% |
+
+This is a small initial sample, not a final benchmark. ROUGE scores are not accuracy percentages and do not measure factual faithfulness. The run artifact is available [here](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/47251797152/artifacts/15801366566). A larger test sample and separate claim-support review are needed before making stronger quality claims.
