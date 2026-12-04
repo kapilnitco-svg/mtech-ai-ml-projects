@@ -24,3 +24,12 @@ The counter uses two angle thresholds and a simple state machine. Tune threshold
 
 ## Evaluation plan
 Record consented test clips with varied lighting, camera positions, and body types. Compare automatic counts against manually annotated repetitions. Report count MAE, count error rate, and landmark visibility rate. Do not call these metrics clinical accuracy.
+
+
+## Public research dataset integration
+
+The repository includes a metadata-only inspection step for [REHAB26-ViewAngles](https://zenodo.org/records/23018128). The dataset provides 1,665 annotated repetitions across arm abduction, squats, and shoulder extension, with 2D/3D MediaPipe skeleton sequences, correctness labels, error types, and camera/viewpoint variation. The automated workflow currently downloads only the small `Segmentation.csv` annotation file to verify its actual schema; it does not download or redistribute the 9.1 GB video archive or the 686 MB joint-sequence archive.
+
+**Dataset licence:** academic/non-profit and non-commercial research use only (CC BY-NC 4.0). Cite Jánošová et al. (2026), *Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring*, https://doi.org/10.48550/arXiv.2609.35726. The dataset contains only five participants, so subject-independent evaluation and careful limitation statements are essential.
+
+The benchmark is not yet complete. After validating the annotation schema and joint-sequence alignment, the next evaluation will report repetition-count error and exercise-correctness classification metrics, split by participant to reduce identity leakage. These measures are not interchangeable with generic accuracy or clinical effectiveness.
