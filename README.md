@@ -41,6 +41,14 @@ The following are measured repository results on the stated held-out datasets. T
 - PhysioVision should be evaluated with repetition-count error, agreement, and landmark visibility—not a generic accuracy claim. It is an educational prototype, not a medical device.
 - The FACS paper reports **94% hallucination-detection accuracy** on a separate 50-sample evaluation and **95% overall accuracy** on 200 samples. These are paper-reported values; they are not yet independently reproduced here. ROUGE is not accuracy, and lexical overlap confidence is not proof of factual correctness.
 
+## Project documentation
+
+- [Architecture diagrams](docs/architecture.md)
+- [Dataset and pretrained-model citations](CITATION.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Security and responsible-use policy](SECURITY.md)
+- [Development roadmap](docs/ROADMAP.md)
+
 ## Repository structure
 
 ```text
