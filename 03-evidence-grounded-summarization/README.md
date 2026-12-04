@@ -1,54 +1,58 @@
-# Evidence-Grounded Abstractive Text Summarization
+# Fact-Aware Controllable Summarization (FACS)
 
-A research prototype that first selects source sentences as evidence, then generates a shorter abstractive summary with a pretrained sequence-to-sequence model. It exposes controls for summary length and returns the selected evidence alongside the generated text.
+Implementation of the paper **“An Evidence-Grounded Framework for Factual Consistency, Semantic Faithfulness, and Controllable Abstractive Text Summarization.”** This project implements the paper's retrieval-grounded BART pipeline and its interpretable word-overlap confidence signal.
 
-## Setup
-Python 3.10 or 3.11 recommended.
+## Paper-aligned method
+
+1. **Chunking:** Normalize whitespace and split the input into overlapping character chunks (250 characters, 50-character overlap).
+2. **Embedding and retrieval:** Encode chunks with `sentence-transformers/all-MiniLM-L6-v2`, normalize vectors, and index them with FAISS. Retrieve the top 5 chunks for the query “summarize the document.”
+3. **Generation:** Feed retrieved context to `facebook/bart-large-cnn` with beam search (`num_beams=6`), length penalty 1.2, and user-controlled `max_new_tokens` / `min_length` (defaults 150 / 50).
+4. **Confidence:** Calculate the percentage of unique summary words also present in the retrieved context. Warn when the score is below 60%.
+5. **Reinforcement-inspired signal:** Return a binary simulated reward. As stated in the paper, this is not trained reinforcement learning; it is a threshold-based signal.
+
+The overlap confidence is a lexical heuristic. A high score is not proof of semantic entailment or factual correctness. Human claim-level annotation or a validated factuality metric is needed to establish factual consistency.
+
+## Run locally
+
+Python 3.10 or 3.11 is recommended.
+
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python app.py --text-file examples/article.txt --max-length 100
-```
-The first run downloads the configured Hugging Face model and may require substantial disk space and memory. Use `--model` to choose another compatible summarization model.
-
-## Method
-1. Split the input into sentences.
-2. Rank sentences against the full document using TF-IDF cosine similarity.
-3. Return the top evidence sentences.
-4. Generate a length-controlled abstractive summary from the selected evidence sentences (the evidence shown is the actual generation input).
-5. Compute ROUGE when reference summaries are supplied to the evaluation script.
-
-## Evidence and limitations
-TF-IDF evidence selection is a relevance heuristic, not proof that every generated claim is entailed by the source. The generator is given only the selected evidence sentences, but this still does not guarantee factual consistency. ROUGE measures lexical overlap, not factual correctness. For a serious factual-consistency study, annotate claim-level support and evaluate with human review plus a validated entailment/factuality protocol. The 94% in the resume is not independently established by this implementation; do not report it as a measured result without a reproducible evaluation.
-
-## Evaluate
-Prepare a CSV with `article` and `reference_summary` columns:
-```bash
-python evaluate.py --csv data/evaluation.csv --limit 50
+python app.py --text-file examples/article.txt --max-new-tokens 150 --min-length 50 --top-k 5
 ```
 
+The first run downloads the MiniLM embedding model and BART-large-CNN weights. This can require several GB of disk space and substantial RAM. A GPU is recommended for faster generation.
 
-## Reproducible public benchmark
+## Reproduce the benchmark
 
-The repository includes a downloader for a small sample of the CNN/DailyMail 3.0.0 test split and a script that records ROUGE-1, ROUGE-2, and ROUGE-L precision/recall/F1 as JSON:
 ```bash
-pip install -r requirements.txt
 python src/download_benchmark.py --limit 30
-python evaluate.py --csv data/cnn_dailymail_sample.csv --limit 30
+python evaluate.py --csv data/cnn_dailymail_sample.csv --limit 30 --output artifacts/rouge_metrics.json
 ```
-The GitHub Actions workflow runs this benchmark on 30 examples and uploads the resulting metrics as an artifact. The sample is fetched at run time; raw articles are not committed to this repository. ROUGE is only a lexical-overlap measure. It does not establish factual consistency or semantic faithfulness; claim-level support still requires a separate validated evaluation and human review. The 94% figure in the resume remains unverified for this project.
 
+The benchmark reports ROUGE-1/2/L precision, recall, and F1, plus mean word-overlap confidence and the fraction of examples below the 60% warning threshold. ROUGE is not accuracy. Confidence is not an independently validated factuality label.
 
-## Initial measured benchmark (GitHub Actions, 2026-12-04)
+## Results reported in the research paper (not yet independently reproduced here)
 
-The first automated run evaluated 30 examples from the CNN/DailyMail 3.0.0 test split using `sshleifer/distilbart-cnn-12-6` and the current evidence-selection pipeline. Mean ROUGE F1 scores:
+The uploaded paper reports:
+- On its climate-change document: ROUGE-1 F1 0.91, ROUGE-2 F1 0.85, and ROUGE-L F1 0.89.
+- For its 200-sample evaluation: 190 correct and 10 incorrect, described as 95% overall accuracy. The paper does not fully specify the operational definition and annotation protocol for this “overall accuracy” in the reported table.
+- For a separate 50-sample hallucination-detection evaluation: 47/50 correct (94% accuracy), precision 81.8%, and recall 90.0% at a 60% confidence threshold.
+- On CNN/DailyMail, the paper reports ROUGE-1/2/L F1 of 43.92 / 21.05 / 40.85.
 
-| Metric | F1 |
-|---|---:|
-| ROUGE-1 | 31.14% |
-| ROUGE-2 | 11.33% |
-| ROUGE-L | 22.91% |
+These are **values reported by the paper**, not results reproduced by this repository's current automated benchmark. In particular, the paper's 94% hallucination-detection accuracy is not the same as 94% summarization accuracy. Do not present either as independently reproduced until the dataset, labels, evaluation protocol, and outputs have been rerun and verified.
 
-This is a small initial sample, not a final benchmark. ROUGE scores are not accuracy percentages and do not measure factual faithfulness. The run artifact is available [here](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/47251797152/artifacts/15801366566). A larger test sample and separate claim-support review are needed before making stronger quality claims.
+## Current automated benchmark
+
+GitHub Actions runs a reproducible sample from the CNN/DailyMail 3.0.0 test split and uploads the JSON metrics as an artifact. The sample size is currently 30; this is a development smoke benchmark, not a replacement for the paper's 200-example evaluation. Compare the resulting ROUGE and confidence measures with the paper only when the evaluation settings are aligned.
+
+## Project structure
+
+- `src/summarizer.py`: MiniLM embeddings, FAISS retrieval, BART generation, confidence score, simulated reward.
+- `app.py`: command-line interface.
+- `evaluate.py`: ROUGE and confidence evaluation.
+- `src/download_benchmark.py`: public CNN/DailyMail sample downloader.
+- `tests/`: lightweight unit tests.
