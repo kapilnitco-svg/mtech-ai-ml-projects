@@ -1,0 +1,12 @@
+{
+  "incident": {
+    "id": "INC-1042",
+    "title": "Production API latency is high",
+    "description": "Customers report slow responses and intermittent timeouts."
+  },
+  "metrics": {
+    "availability": 98.7,
+    "error_rate": 6.2,
+    "p95_latency_ms": 1850
+  }
+}
