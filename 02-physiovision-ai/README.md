@@ -20,7 +20,7 @@ For a video file: `python app.py --source path/to/video.mp4 --exercise squat`.
 - `curl`: elbow angle using shoulder, elbow, wrist landmarks
 - `squat`: knee angle using hip, knee, ankle landmarks
 
-The counter uses two angle thresholds and a simple state machine. Tune thresholds for the camera view and movement; the defaults are only starting points.
+For each frame, the app compares left- and right-side landmark visibility and uses the side with the higher visibility when it meets the minimum threshold. If neither side is sufficiently visible, the frame is skipped. The counter uses two angle thresholds and a simple state machine. Tune thresholds for the camera view and movement; the defaults are only starting points.
 
 ## Evaluation plan
 Record consented test clips with varied lighting, camera positions, and body types. Compare automatic counts against manually annotated repetitions. Report count MAE, count error rate, and landmark visibility rate. Do not call these metrics clinical accuracy.
