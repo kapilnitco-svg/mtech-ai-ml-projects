@@ -1,0 +1,14 @@
+{
+  "known_invoice_ids": ["INV-099"],
+  "invoice": {
+    "invoice_id": "INV-100",
+    "vendor": "ACME Office Supplies",
+    "po_number": "PO-55",
+    "currency": "INR",
+    "line_items": [
+      {"description": "Printer paper", "quantity": 10, "unit_price": 100},
+      {"description": "Ink cartridge", "quantity": 2, "unit_price": 750}
+    ],
+    "total": 2500
+  }
+}
