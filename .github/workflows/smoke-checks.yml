@@ -51,6 +51,30 @@ jobs:
       - run: pip install joblib pytest
       - run: cd 04-sms-spam-detection && python -m pytest -q tests
 
+  agentic-incident-coordinator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r 05-agentic-it-incident-coordinator/requirements.txt
+      - run: cd 05-agentic-it-incident-coordinator && python -m pytest -q tests
+      - run: cd 05-agentic-it-incident-coordinator && python src/agent.py --input examples/incident.json
+
+  agentic-procurement-auditor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r 06-agentic-procurement-invoice-auditor/requirements.txt
+      - run: cd 06-agentic-procurement-invoice-auditor && python -m pytest -q tests
+      - run: cd 06-agentic-procurement-invoice-auditor && python src/agent.py --input examples/invoice.json
+
   syntax-check:
     runs-on: ubuntu-latest
     steps:
@@ -58,7 +82,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection
+      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor
 
   sms-model-evaluation:
     runs-on: ubuntu-latest
