@@ -2,7 +2,7 @@
 import argparse,json,re
 from pathlib import Path
 KB=[{"id":"KB-101","topic":"password_reset","keywords":["password","reset","login"],"answer":"Use the password reset link on the sign-in page. If it expires, request a new one."},{"id":"KB-202","topic":"billing_refund","keywords":["refund","charged","billing","payment"],"answer":"Billing adjustments require an account and transaction review by the billing team."},{"id":"KB-303","topic":"service_outage","keywords":["outage","unavailable","down","error"],"answer":"Check the service status page and retry after the incident is marked resolved."}]
-PII=re.compile(r"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}|\\b(?:\\+?\\d[\\d .()-]{7,}\\d)\\b")
+PII=re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b(?:\+?\d[\d .()-]{7,}\d)\b")
 def redact(text): return PII.sub("[REDACTED]",text)
 def classify_case(text):
  t=text.lower()
