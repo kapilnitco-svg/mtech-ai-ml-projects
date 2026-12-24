@@ -1,0 +1,1 @@
+{"change_id":"CH-2026-042","title":"Rotate API authentication tokens","description":"Update token validation and deployment configuration for the customer API","files":["src/auth/token_service.py","deploy/api-config.yaml"],"tests":["tests/test_token_service.py","tests/test_api_auth.py"]}
