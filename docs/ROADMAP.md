@@ -54,3 +54,22 @@ This roadmap tracks implementation and validation work. A milestone is marked co
 ## Reporting rule
 
 Never invent metrics or tune against the final test set. Report dataset, split strategy, sample count, metric definition, and limitations alongside every result.
+
+## 7. Agentic Change Risk Reviewer
+
+- [x] Implement change-request intake and schema validation.
+- [x] Add security, database and deployment risk assessment rules.
+- [x] Generate a validation plan and hold high-risk or untested changes for human review.
+- [x] Add example, setup documentation and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
+- [ ] Add full diff parsing only with a safe, read-only repository adapter.
+
+## 8. Agentic Customer Support Triage & Resolution Assistant
+
+- [x] Implement deterministic case classification and local knowledge retrieval.
+- [x] Add email/phone redaction and security-first routing.
+- [x] Draft evidence-linked responses and escalate sensitive/unknown cases.
+- [x] Add example, setup documentation and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
+- [ ] Add CRM integration only with approved access, retention rules and human review.
+
