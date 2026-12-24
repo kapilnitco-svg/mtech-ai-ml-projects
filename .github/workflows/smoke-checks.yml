@@ -82,7 +82,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor
+      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant
 
   sms-model-evaluation:
     runs-on: ubuntu-latest
@@ -147,3 +147,25 @@ jobs:
         with:
           name: physiovision-rehab26-metadata
           path: 02-physiovision-ai/artifacts/rehab26_metadata.json
+
+  agentic-change-risk-reviewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r 07-agentic-change-risk-reviewer/requirements.txt
+      - run: cd 07-agentic-change-risk-reviewer && python -m pytest -q tests
+      - run: cd 07-agentic-change-risk-reviewer && python src/agent.py --input examples/change.json
+
+  agentic-customer-support:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r 08-agentic-customer-support-assistant/requirements.txt
+      - run: cd 08-agentic-customer-support-assistant && python -m pytest -q tests
+      - run: cd 08-agentic-customer-support-assistant && python src/agent.py --input examples/case.json
