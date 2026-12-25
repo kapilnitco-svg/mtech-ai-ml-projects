@@ -1,0 +1,26 @@
+{
+  "period": "2026-12",
+  "budget": 12000,
+  "spend": [
+    {
+      "service": "compute",
+      "current": 7200,
+      "baseline": 4800
+    },
+    {
+      "service": "storage",
+      "current": 1800,
+      "baseline": 1700
+    },
+    {
+      "service": "network",
+      "current": 1300,
+      "baseline": 900
+    },
+    {
+      "service": "database",
+      "current": 1600,
+      "baseline": 1500
+    }
+  ]
+}
