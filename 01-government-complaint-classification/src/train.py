@@ -41,12 +41,15 @@ def main() -> None:
     if df.department.nunique() < 2:
         raise SystemExit("At least two department classes are required.")
     counts = df.department.value_counts()
-    if counts.min() < 2:
-        raise SystemExit("Each department needs at least two examples for a stratified split.")
-
+    # Stratify only when every class can appear in both partitions. Small
+    # downloaded samples can contain singleton departments; in that case use
+    # a reproducible unstratified split rather than failing the whole CI job.
+    stratify = df.department if counts.min() >= 2 else None
+    if stratify is None:
+        print("Warning: rare department class found; using reproducible unstratified split.")
     X_train, X_test, y_train, y_test = train_test_split(
         df.complaint_text, df.department, test_size=args.test_size,
-        random_state=args.random_state, stratify=df.department,
+        random_state=args.random_state, stratify=stratify,
     )
     model = Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1,
