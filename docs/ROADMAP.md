@@ -41,7 +41,7 @@ This roadmap tracks implementation and validation work. A milestone is marked co
 - [ ] Validate a deployed endpoint only after explicit AWS setup and approval.
 - [ ] Add monitoring guidance for drift and false-positive review.
 
-## 5. Agentic IT Incident Response Coordinator\n\n- [x] Implement incident severity triage and local runbook retrieval.\n- [x] Add mock metrics tool and response planning orchestration.\n- [x] Add human-approval gate and recommendation-only safety behavior.\n- [x] Add example input, setup documentation, and unit tests.\n- [x] Verify GitHub Actions test and CLI run.\n- [ ] Add authenticated read-only observability/ticketing adapters only after access and security review.\n\n## 6. Agentic Procurement Invoice Auditor\n\n- [x] Implement invoice schema checks and line-item recalculation.\n- [x] Add local vendor-policy lookup and duplicate invoice check.\n- [x] Add exception routing and payment safety boundary.\n- [x] Add example input, setup documentation, and unit tests.\n- [ ] Verify GitHub Actions test and CLI run.\n- [ ] Add secure document ingestion and ERP read-only integration after policy review.\n\n## Repository-wide quality
+## 5. Agentic IT Incident Response Coordinator\n\n- [x] Implement incident severity triage and local runbook retrieval.\n- [x] Add mock metrics tool and response planning orchestration.\n- [x] Add human-approval gate and recommendation-only safety behavior.\n- [x] Add example input, setup documentation, and unit tests.\n- [x] Verify GitHub Actions test and CLI run.\n- [ ] Add authenticated read-only observability/ticketing adapters only after access and security review.\n\n## 6. Agentic Procurement Invoice Auditor\n\n- [x] Implement invoice schema checks and line-item recalculation.\n- [x] Add local vendor-policy lookup and duplicate invoice check.\n- [x] Add exception routing and payment safety boundary.\n- [x] Add example input, setup documentation, and unit tests.\n- [x] Verify GitHub Actions test and CLI run.\n- [ ] Add secure document ingestion and ERP read-only integration after policy review.\n\n## Repository-wide quality
 
 - [x] Separate project folders and setup instructions.
 - [x] Add GitHub Actions smoke checks and selected evaluation jobs.
@@ -61,7 +61,7 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Add security, database and deployment risk assessment rules.
 - [x] Generate a validation plan and hold high-risk or untested changes for human review.
 - [x] Add example, setup documentation and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+- [x] Verify GitHub Actions tests and CLI run.
 - [ ] Add full diff parsing only with a safe, read-only repository adapter.
 
 ## 8. Agentic Customer Support Triage & Resolution Assistant
