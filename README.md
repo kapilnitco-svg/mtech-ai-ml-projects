@@ -1,7 +1,7 @@
 # M.Tech AI/ML Portfolio
 
 <p align="center">
-  <strong>Eight practical AI/ML and agentic AI projects — built, tested, and documented incrementally.</strong>
+  <strong>Ten practical AI/ML and agentic AI projects — built, tested, and documented incrementally.</strong>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## About this repository
 
-This repository brings together eight M.Tech AI/ML and agentic AI project implementations. Each project has its own source code, setup instructions, evaluation approach, and limitations. The aim is to make the work understandable, reproducible, and suitable for technical review—not just to display a headline accuracy number.
+This repository brings together ten M.Tech AI/ML and agentic AI project implementations. Each project has its own source code, setup instructions, evaluation approach, and limitations. The aim is to make the work understandable, reproducible, and suitable for technical review—not just to display a headline accuracy number.
 
 ## Project portfolio
 
@@ -21,7 +21,9 @@ This repository brings together eight M.Tech AI/ML and agentic AI project implem
 | 01 | [Government Complaint Classification](01-government-complaint-classification/) | Python, scikit-learn, TF-IDF, Linear SVM, Streamlit | Core model evaluated |
 | 02 | [PhysioVision AI](02-physiovision-ai/) | Python, MediaPipe Pose, OpenCV, joint-angle logic | Prototype and dataset inspection |
 | 03 | [Evidence-Grounded Summarization](03-evidence-grounded-summarization/) | Python, Sentence Transformers, MiniLM, FAISS, BART, ROUGE | Paper-aligned implementation; benchmark validation pending |
-| 04 | [SMS Spam Detection](04-sms-spam-detection/) | Python, scikit-learn, TF-IDF, Logistic Regression, AWS SAM | Model evaluated; deployment blueprint |\n| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, agent orchestration, runbook retrieval, metrics tools, approval gates | CI verified |\n| 06 | [Agentic Procurement Invoice Auditor](06-agentic-procurement-invoice-auditor/) | Python, policy tools, invoice validation, exception routing, human review | CI verified |\n| 07 | [Agentic Change Risk Reviewer](07-agentic-change-risk-reviewer/) | Python, specialist agents, risk rules, validation planning, human review | Local MVP; CI validation pending |\n| 08 | [Agentic Customer Support Triage Assistant](08-agentic-customer-support-assistant/) | Python, triage, local retrieval, privacy filter, safe response drafting | Local MVP; CI validation pending |
+| 04 | [SMS Spam Detection](04-sms-spam-detection/) | Python, scikit-learn, TF-IDF, Logistic Regression, AWS SAM | Model evaluated; deployment blueprint |\n| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, agent orchestration, runbook retrieval, metrics tools, approval gates | CI verified |\n| 06 | [Agentic Procurement Invoice Auditor](06-agentic-procurement-invoice-auditor/) | Python, policy tools, invoice validation, exception routing, human review | CI verified |\n| 07 | [Agentic Change Risk Reviewer](07-agentic-change-risk-reviewer/) | Python, specialist agents, risk rules, validation planning, human review | Local MVP; CI validation pending |\n| 08 | [Agentic Customer Support Triage Assistant](08-agentic-customer-support-assistant/) | Python, triage, local retrieval, privacy filter, safe response drafting | CI verified |
+| 09 | [Agentic FinOps Spend Anomaly Investigator](09-agentic-finops-anomaly-investigator/) | Python, spend analysis, anomaly detection, playbook retrieval, approval guardrail | CI validation pending |
+| 10 | [Agentic Data Quality Remediation Orchestrator](10-agentic-data-quality-remediation-orchestrator/) | Python, schema validation, profiling, quality rules, remediation planning | CI validation pending |
 
 ## Verified evaluation snapshot
 
@@ -57,6 +59,8 @@ mtech-ai-ml-projects/
 ├── 02-physiovision-ai/
 ├── 03-evidence-grounded-summarization/
 ├── 04-sms-spam-detection/\n├── 05-agentic-it-incident-coordinator/\n├── 06-agentic-procurement-invoice-auditor/\n├── 07-agentic-change-risk-reviewer/\n├── 08-agentic-customer-support-assistant/
+├── 09-agentic-finops-anomaly-investigator/
+├── 10-agentic-data-quality-remediation-orchestrator/
 ├── .github/workflows/
 │   └── smoke-checks.yml
 └── docs/
