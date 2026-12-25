@@ -73,3 +73,23 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [ ] Verify GitHub Actions tests and CLI run.
 - [ ] Add CRM integration only with approved access, retention rules and human review.
 
+
+## 9. Agentic FinOps Spend Anomaly Investigator
+
+- [x] Validate spend snapshot and aggregate current period costs.
+- [x] Detect service-level increases against local baselines.
+- [x] Retrieve service-specific investigation playbooks.
+- [x] Require human review; do not execute resource changes.
+- [x] Add example, setup documentation and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
+- [ ] Add billing adapters only after read-only permission and cost review.
+
+## 10. Agentic Data Quality Remediation Orchestrator
+
+- [x] Validate batch contract and profile required columns.
+- [x] Detect nulls, duplicate rows, missing columns, enum drift and negative amounts.
+- [x] Generate issue-specific remediation proposals with human approval.
+- [x] Preserve source data; no automatic mutation.
+- [x] Add example, setup documentation and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
+- [ ] Add warehouse/lineage integration only after access and data-governance review.
