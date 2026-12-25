@@ -1,0 +1,40 @@
+{
+  "batch_id": "orders-2026-12-25",
+  "required_columns": [
+    "order_id",
+    "customer_id",
+    "amount",
+    "status"
+  ],
+  "allowed_statuses": [
+    "NEW",
+    "PAID",
+    "CANCELLED"
+  ],
+  "rows": [
+    {
+      "order_id": "A100",
+      "customer_id": "C01",
+      "amount": 250,
+      "status": "PAID"
+    },
+    {
+      "order_id": "A101",
+      "customer_id": null,
+      "amount": 120,
+      "status": "NEW"
+    },
+    {
+      "order_id": "A101",
+      "customer_id": null,
+      "amount": 120,
+      "status": "NEW"
+    },
+    {
+      "order_id": "A103",
+      "customer_id": "C03",
+      "amount": -5,
+      "status": "UNKNOWN"
+    }
+  ]
+}
