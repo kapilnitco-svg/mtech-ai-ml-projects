@@ -82,7 +82,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant
+      - run: python -m compileall -q 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator
 
   sms-model-evaluation:
     runs-on: ubuntu-latest
@@ -169,3 +169,25 @@ jobs:
       - run: pip install -r 08-agentic-customer-support-assistant/requirements.txt
       - run: cd 08-agentic-customer-support-assistant && python -m pytest -q tests
       - run: cd 08-agentic-customer-support-assistant && python src/agent.py --input examples/case.json
+
+  agentic-finops-investigator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r 09-agentic-finops-anomaly-investigator/requirements.txt
+      - run: cd 09-agentic-finops-anomaly-investigator && python -m pytest -q tests
+      - run: cd 09-agentic-finops-anomaly-investigator && python src/agent.py --input examples/spend.json
+
+  agentic-data-quality-orchestrator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r 10-agentic-data-quality-remediation-orchestrator/requirements.txt
+      - run: cd 10-agentic-data-quality-remediation-orchestrator && python -m pytest -q tests
+      - run: cd 10-agentic-data-quality-remediation-orchestrator && python src/agent.py --input examples/batch.json
