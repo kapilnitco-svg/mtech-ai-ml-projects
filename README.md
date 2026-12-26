@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml"><img src="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml/badge.svg?branch=main" alt="Project checks"></a>
+  <a href="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/security-audit.yml"><img src="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/security-audit.yml/badge.svg?branch=main" alt="Security audit"></a>
   <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-blue?logo=python" alt="Python 3.10 and 3.11">
   <img src="https://img.shields.io/badge/Focus-AI%20%7C%20ML%20%7C%20NLP%20%7C%20CV-informational" alt="AI ML NLP Computer Vision">
 </p>
@@ -22,7 +23,7 @@ This repository contains exactly ten portfolio projects. Each project has its ow
 | 02 | [PhysioVision AI](02-physiovision-ai/) | Python, MediaPipe Pose, OpenCV, joint-angle logic | Prototype; participant-independent evaluation pending |
 | 03 | [Evidence-Grounded Summarization](03-evidence-grounded-summarization/) | Python, Sentence Transformers, MiniLM, FAISS, BART, ROUGE | Paper-aligned implementation; benchmark validation pending |
 | 04 | [SMS Spam Detection](04-sms-spam-detection/) | Python, scikit-learn, TF-IDF, Logistic Regression, AWS SAM | Held-out benchmark evaluated; deployment blueprint |
-| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, triage, runbook retrieval, metrics tools, approval gates | Unit/CLI checks; golden-scenario evaluation added |
+| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, optional OpenAI Responses planner, allowlisted local tools, policy gates | Deterministic default + optional LLM tool planning; mocked safety tests |
 | 06 | [Agentic Procurement Invoice Auditor](06-agentic-procurement-invoice-auditor/) | Python, invoice validation, policy tools, exception routing | Unit/CLI checks; golden-scenario evaluation added |
 | 07 | [Agentic Change Risk Reviewer](07-agentic-change-risk-reviewer/) | Python, risk rules, validation planning, human review | Unit/CLI checks; golden-scenario evaluation added |
 | 08 | [Agentic Customer Support Triage Assistant](08-agentic-customer-support-assistant/) | Python, triage, local retrieval, privacy filter, safe drafting | Unit/CLI checks; golden-scenario evaluation added |
@@ -67,14 +68,16 @@ Golden-scenario evaluation snapshot (synthetic regression cases; not real-world 
 - SMS accuracy and macro F1 are high, but spam precision is lower; inspect false positives before deployment.
 - PhysioVision should be evaluated with repetition-count MAE, agreement, and landmark visibility—not generic classification accuracy. It is an educational prototype, not a medical device.
 - ROUGE measures lexical overlap with reference summaries; lexical evidence overlap is not proof of factual correctness.
-- Agentic projects 05–10 are deterministic local-first MVPs. Their rule-based evaluation does not measure LLM reasoning or live integration reliability.
+- Project 05 has an optional OpenAI Responses-based planner that selects only allowlisted local read-only tools; the default remains deterministic. Projects 06–10 remain deterministic local-first workflows. Synthetic regression scores do not measure LLM reasoning or live integration reliability.
 
 ## Project documentation
 
 - [Architecture diagrams](docs/architecture.md)
+- [Agentic architecture and safe integration roadmap](docs/AGENTIC_ARCHITECTURE.md)
 - [Dataset and pretrained-model citations](CITATION.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security and responsible-use policy](SECURITY.md)
+- [Automated security audit notes](docs/SECURITY_AUDIT.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Recruiter demo guide](docs/PORTFOLIO_DEMO_GUIDE.md)
 
@@ -93,10 +96,15 @@ mtech-ai-ml-projects/
 ├── 09-agentic-finops-anomaly-investigator/
 ├── 10-agentic-data-quality-remediation-orchestrator/
 ├── scripts/
-│   └── evaluate_agentic.py
+│   ├── evaluate_agentic.py
+│   └── check_portfolio_structure.py
 ├── .github/workflows/
-│   └── smoke-checks.yml
+│   ├── smoke-checks.yml
+│   └── security-audit.yml
 └── docs/
+    ├── AGENTIC_ARCHITECTURE.md
+    ├── PORTFOLIO_DEMO_GUIDE.md
+    ├── SECURITY_AUDIT.md
     └── ROADMAP.md
 ```
 

@@ -1,0 +1,42 @@
+name: Security and dependency audit
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  python-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install security scanners
+        run: python -m pip install --upgrade pip bandit pip-audit
+      - name: Scan first-party Python code
+        run: bandit -r 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator -ll
+      - name: Audit project dependency manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            echo "Auditing $file"
+            if [[ "$file" == "01-government-complaint-classification/requirements.txt" || "$file" == "02-physiovision-ai/requirements.txt" ]]; then
+              # Temporary, documented exception for the Pillow ImageMath CVE in this project only.
+              pip-audit --ignore-vuln CVE-2026-137940 -r "$file"
+            else
+              pip-audit -r "$file"
+            fi
+          done < <(find 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator -name 'requirements*.txt' -type f | sort)

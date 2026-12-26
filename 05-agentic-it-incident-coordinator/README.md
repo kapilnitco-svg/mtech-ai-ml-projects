@@ -4,7 +4,7 @@ A local-first, multi-step agent workflow that triages an incident, retrieves a m
 
 ## Why this project
 
-It demonstrates agentic workflow orchestration without pretending that a language model or production integration is connected. Each specialist function is a tool with a narrow input/output contract. The orchestrator combines the outputs and applies an approval gate.
+The default path is deterministic and local-first. An optional OpenAI Responses API planner can select from a strict allowlist of local read-only tools. Each specialist function has a narrow input/output contract, and the orchestrator applies deterministic policy checks and an approval gate. No production integration is connected.
 
 ## Workflow
 
@@ -16,13 +16,15 @@ It demonstrates agentic workflow orchestration without pretending that a languag
 
 ```mermaid
 flowchart TD
- A[Incident payload] --> B[Triage agent]
- B --> C[Runbook retrieval tool]
- B --> D[Mock metrics tool]
- C --> E[Response planner]
- D --> E
- E --> F[Policy and approval gate]
- F --> G[Human-readable response plan]
+ A[Incident payload] --> B[Schema and policy validation]
+ B --> C[Deterministic triage]
+ C --> D{Planner mode}
+ D -->|Default| E[Local deterministic planner]
+ D -->|Optional| F[LLM selects allowlisted read-only tools]
+ F --> G[Runbook and mock metrics tools]
+ E --> H[Policy and approval gate]
+ G --> H
+ H --> I[Human-readable response plan]
 ```
 
 ## Run locally
@@ -36,6 +38,24 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/agent.py --input examples/incident.json
 ```
+
+### Optional LLM-directed tool planning
+
+The default remains deterministic and free of API calls. To try the optional LLM planner, install its separate dependency and configure your own API key:
+
+```bash
+pip install -r requirements-llm.txt
+# macOS/Linux
+export OPENAI_API_KEY="your-key"
+# Windows PowerShell
+$env:OPENAI_API_KEY="your-key"
+
+python src/agent.py --mode llm --input examples/incident.json
+```
+
+The optional planner uses the OpenAI Responses API. It may select only two local, read-only tools: `search_runbook` and `read_service_metrics`. Tool names and arguments are validated before execution. Policy-based severity remains authoritative, and the result is always recommendation-only. No shell, ticketing, monitoring, or production remediation tool is exposed.
+
+Set `OPENAI_MODEL` to choose a different model, or pass `--model`. API usage may incur charges; no key is needed for the default mode or the mocked unit tests. Never commit the key.
 
 ## Tests
 

@@ -18,6 +18,7 @@ def main():
         "abisee/cnn_dailymail",
         "3.0.0",
         split=f"test[:{args.limit}]",
+        revision="96df5e6",  # Immutable Hugging Face dataset repository commit.
     )
     frame = pd.DataFrame({
         "article": dataset["article"],
