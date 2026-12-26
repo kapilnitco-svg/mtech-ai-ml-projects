@@ -2,12 +2,17 @@
 import csv
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 from urllib.request import urlopen
 
 URL = "https://zenodo.org/api/records/23018128/files/Segmentation.csv/content"
 
 
 def main():
+    parsed = urlparse(URL)
+    if parsed.scheme != "https" or parsed.hostname != "zenodo.org":
+        raise SystemExit("Dataset URL must use HTTPS and the approved zenodo.org host")
+    # nosec B310: URL is a fixed, allowlisted HTTPS Zenodo endpoint; no user input is accepted.
     with urlopen(URL, timeout=60) as response:
         raw = response.read().decode("utf-8-sig")
     # REHAB26 Segmentation.csv is semicolon-delimited, not comma-delimited.
