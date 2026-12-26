@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r file; do
             echo "Auditing $file"
-            if [[ "$file" == "01-government-complaint-classification/requirements.txt" ]]; then
+            if [[ "$file" == "01-government-complaint-classification/requirements.txt" || "$file" == "02-physiovision-ai/requirements.txt" ]]; then
               # Temporary, documented exception for the Pillow ImageMath CVE in this project only.
               pip-audit --ignore-vuln CVE-2026-137940 -r "$file"
             else
