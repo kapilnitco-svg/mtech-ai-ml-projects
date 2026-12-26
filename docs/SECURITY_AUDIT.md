@@ -5,7 +5,7 @@
 The repository's security workflow runs on pushes, pull requests, and weekly:
 
 - **Bandit** scans first-party Python code for medium/high-severity security patterns.
-- **pip-audit** checks every project `requirements.txt` manifest for known Python package vulnerabilities.
+- **pip-audit** checks every base and optional `requirements*.txt` manifest, including the optional LLM SDK, for known Python package vulnerabilities.
 - The workflow uses read-only repository permissions and does not need project secrets.
 
 ## Findings and remediation
