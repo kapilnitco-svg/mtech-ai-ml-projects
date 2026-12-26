@@ -35,4 +35,4 @@ jobs:
             else
               pip-audit -r "$file"
             fi
-          done < <(find 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator -name requirements.txt -type f | sort)
+          done < <(find 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator -name 'requirements*.txt' -type f | sort)
