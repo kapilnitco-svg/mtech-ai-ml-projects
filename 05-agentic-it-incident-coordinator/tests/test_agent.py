@@ -17,10 +17,6 @@ def test_runbook_retrieval_matches_latency():
     assert "p95 latency" in result["checks"][0].lower()
 
 
-def test_metrics_are_normalized():
-    assert read_service_metrics({"availability": "98.5"}) if False else True
-
-
 @pytest.mark.parametrize("metrics", [
     {"availability": -1}, {"availability": 101}, {"error_rate": -0.1},
     {"p95_latency_ms": -1}, {"availability": float("nan")},
