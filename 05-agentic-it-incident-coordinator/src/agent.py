@@ -1,7 +1,9 @@
 """Deterministic multi-step IT incident coordinator with approval-gated actions."""
 from __future__ import annotations
+
 import argparse
 import json
+import math
 from pathlib import Path
 
 KNOWLEDGE = [
@@ -12,8 +14,25 @@ KNOWLEDGE = [
 SEVERITY_ORDER = {"low": 1, "medium": 2, "high": 3, "critical": 4}
 BLOCKED_ACTIONS = {"restart_production", "delete_data", "disable_security", "rotate_all_credentials"}
 
+
+def _number(value, field, minimum=None, maximum=None):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{field} must be a finite number")
+    if minimum is not None and value < minimum:
+        raise ValueError(f"{field} must be at least {minimum}")
+    if maximum is not None and value > maximum:
+        raise ValueError(f"{field} must be at most {maximum}")
+    return float(value)
+
+
 def classify_incident(incident: dict) -> str:
-    text = f"{incident.get('title', '')} {incident.get('description', '')}".lower()
+    if not isinstance(incident, dict):
+        raise ValueError("incident must be an object")
+    title = incident.get("title", "")
+    description = incident.get("description", "")
+    if not isinstance(title, str) or not isinstance(description, str):
+        raise ValueError("incident title and description must be strings")
+    text = f"{title} {description}".lower()
     if any(word in text for word in ("data loss", "security breach", "ransomware")):
         return "critical"
     if any(word in text for word in ("outage", "unavailable", "all users", "production down")):
@@ -22,7 +41,10 @@ def classify_incident(incident: dict) -> str:
         return "medium"
     return "low"
 
+
 def search_runbook(query: str) -> dict:
+    if not isinstance(query, str):
+        raise ValueError("query must be a string")
     query_words = set(query.lower().split())
     ranked = []
     for item in KNOWLEDGE:
@@ -34,13 +56,20 @@ def search_runbook(query: str) -> dict:
         return {"topic": "general investigation", "cause": "No close runbook match; investigate with an on-call engineer.", "checks": ["Confirm scope and impact", "Inspect service logs", "Check recent changes"]}
     return max(ranked, key=lambda pair: pair[0])[1]
 
+
 def read_service_metrics(metrics: dict) -> dict:
-    """Local mock metrics tool; never contacts a production system."""
+    """Validate a local mock metrics snapshot; never contacts production."""
+    if not isinstance(metrics, dict):
+        raise ValueError("metrics must be an object")
+    availability = _number(metrics.get("availability", 99.9), "availability", 0, 100)
+    error_rate = _number(metrics.get("error_rate", 0.0), "error_rate", 0)
+    latency = _number(metrics.get("p95_latency_ms", 120), "p95_latency_ms", 0)
     return {
-        "availability": float(metrics.get("availability", 99.9)),
-        "error_rate": float(metrics.get("error_rate", 0.0)),
-        "p95_latency_ms": int(metrics.get("p95_latency_ms", 120)),
+        "availability": availability,
+        "error_rate": error_rate,
+        "p95_latency_ms": int(latency),
     }
+
 
 def plan_response(incident: dict, metrics: dict) -> dict:
     severity = classify_incident(incident)
@@ -68,12 +97,16 @@ def plan_response(incident: dict, metrics: dict) -> dict:
         "guardrail_note": "This demo never executes production changes. A human must approve and perform remediation.",
     }
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="examples/incident.json")
     args = parser.parse_args()
     payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("incident"), dict):
+        raise SystemExit("Input must contain an incident object")
     print(json.dumps(plan_response(payload["incident"], payload.get("metrics", {})), indent=2))
+
 
 if __name__ == "__main__":
     main()
