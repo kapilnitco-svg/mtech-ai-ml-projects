@@ -88,7 +88,7 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Add email/phone redaction and security-first routing.
 - [x] Draft evidence-linked responses and escalate sensitive/unknown cases.
 - [x] Add example, setup documentation and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+- [x] Verify GitHub Actions tests and CLI run (latest successful repository workflow).
 - [ ] Add CRM integration only with approved access, retention rules and human review.
 
 
@@ -99,7 +99,7 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Retrieve service-specific investigation playbooks.
 - [x] Require human review; do not execute resource changes.
 - [x] Add example, setup documentation and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+- [x] Verify GitHub Actions tests and CLI run (latest successful repository workflow).
 - [ ] Add billing adapters only after read-only permission and cost review.
 
 ## 10. Agentic Data Quality Remediation Orchestrator
@@ -109,7 +109,7 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Generate issue-specific remediation proposals with human approval.
 - [x] Preserve source data; no automatic mutation.
 - [x] Add example, setup documentation and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+- [x] Verify GitHub Actions tests and CLI run (latest successful repository workflow).
 - [ ] Add warehouse/lineage integration only after access and data-governance review.
 
 
