@@ -1,0 +1,30 @@
+{
+  "release_id": "rel-2026.12.26",
+  "service": "payments-api",
+  "environment": "production",
+  "checks": {
+    "unit_tests": {
+      "status": "passed",
+      "coverage": 91
+    },
+    "security_scan": {
+      "status": "passed",
+      "critical": 0,
+      "high": 1
+    },
+    "migration_review": {
+      "status": "pending"
+    },
+    "rollback_plan": {
+      "status": "present"
+    },
+    "owner_approval": {
+      "status": "pending"
+    }
+  },
+  "change": {
+    "database_migration": true,
+    "breaking_api_change": false,
+    "files_changed": 14
+  }
+}
