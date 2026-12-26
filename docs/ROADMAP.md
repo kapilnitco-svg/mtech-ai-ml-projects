@@ -120,7 +120,7 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Add labelled multi-label scenarios for FinOps anomalies and data-quality defects.
 - [x] Report exact-match accuracy and macro precision/recall/F1 for single-label tasks.
 - [x] Report micro precision/recall/F1 and exact-match accuracy for multi-label tasks.
-- [ ] Review the first CI-generated metrics artifact and correct any scenario/expectation mismatch.
+- [x] Review the first CI-generated metrics artifact and correct scenario/expectation mismatches (invoice amount/line-total case and per-record FinOps scoring).
 - [ ] Expand scenario coverage with boundary cases and independently reviewed labels.
 - [ ] Add representative, de-identified real-world evaluation data before making production accuracy claims.
 
