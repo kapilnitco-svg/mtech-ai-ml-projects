@@ -20,7 +20,7 @@ The Hugging Face dataset download now pins the dataset repository to immutable r
 
 ### Pillow dependency — documented exception
 
-The dependency audit found Pillow 13.0.0 in the complaint-classification environment, affected by CVE-2026-137940. The available package index in the CI environment did not provide the reported fixed release, so setting a minimum version of 13.1.0 made dependency resolution fail. The project does not call Pillow's ImageMath integer division or modulo operations; the advisory describes a crash requiring those operations on a crafted image. The security workflow therefore documents and narrowly ignores this single CVE while continuing to fail on other known vulnerabilities.
+The dependency audit found Pillow 13.0.0 in the complaint-classification and PhysioVision environments, affected by CVE-2026-137940. The available package index in the CI environment did not provide the reported fixed release, so setting a minimum version of 13.1.0 made dependency resolution fail. Neither project calls Pillow's ImageMath integer division or modulo operations; the advisory describes a crash requiring those operations on a crafted image. The security workflow therefore documents and narrowly ignores this single CVE for these two affected manifests only, while continuing to fail on other known vulnerabilities.
 
 This is a **temporary, context-based exception**, not a claim that Pillow is patched. Revisit it as soon as a fixed upstream release is installable. Do not add ImageMath processing of untrusted images while this exception remains.
 
