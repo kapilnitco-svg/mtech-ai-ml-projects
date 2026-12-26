@@ -101,11 +101,19 @@ def plan_response(incident: dict, metrics: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="examples/incident.json")
+    parser.add_argument("--mode", choices=("deterministic", "llm"), default="deterministic")
+    parser.add_argument("--model", default=None, help="Optional OpenAI model override for --mode llm")
     args = parser.parse_args()
     payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("incident"), dict):
         raise SystemExit("Input must contain an incident object")
-    print(json.dumps(plan_response(payload["incident"], payload.get("metrics", {})), indent=2))
+    metrics = payload.get("metrics", {})
+    if args.mode == "llm":
+        from src.llm_planner import plan_incident_with_llm
+        result = plan_incident_with_llm(payload["incident"], metrics, model=args.model)
+    else:
+        result = plan_response(payload["incident"], metrics)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
