@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 RULES = [
-    ("security", r"\b(?:auth|authentication|password|token|permission|secret|crypto|encryption)\b", "high"),
+    ("security", r"\b(?:auth|authentication|password|token|permission|secrets?|crypto|encryption)\b", "high"),
     ("database", r"\b(?:migration|schema|drop table|alter table|index)\b", "high"),
     ("deployment", r"\b(?:deploy|rollback|config|environment|release)\b", "medium"),
 ]
