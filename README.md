@@ -48,7 +48,7 @@ Projects 05–10 now have a reproducible labelled golden-scenario evaluation scr
 
 **Interpretation:** These cases are synthetic, hand-labelled regression scenarios designed to measure whether the current deterministic rules match explicit expected outcomes. Their scores are not estimates of real-world accuracy, and passing this suite does not establish production readiness. The workflow publishes the JSON metrics as a GitHub Actions artifact. Review the sample count and per-class results before interpreting any percentage.
 
-Latest CI golden-scenario results (run 133):
+Golden-scenario evaluation snapshot (synthetic regression cases; not real-world accuracy):
 
 | Agentic project | Labelled scenarios | Measured result |
 |---|---:|---:|
@@ -59,7 +59,7 @@ Latest CI golden-scenario results (run 133):
 | FinOps anomaly detection | 10 service records | 100% exact-match accuracy; micro F1 1.00 |
 | Data-quality issue detection | 8 batches | 100% exact-match accuracy; micro F1 1.00 |
 
-[Download/view the CI evaluation artifact](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/51968700397/artifacts/17920276492).
+[Browse workflow runs and download the latest evaluation artifact](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions).
 
 ### Important limitations
 
@@ -111,7 +111,7 @@ Each project has separate dependencies; avoid installing all requirements into o
 
 ## Quality and reproducibility
 
-- GitHub Actions runs syntax checks, unit tests, CLI smoke checks, and selected model evaluations.
+- GitHub Actions runs syntax checks, unit tests, CLI smoke checks, selected model evaluations, and a portfolio-integrity guard that rejects project folders outside 01–10.
 - Test splits are kept separate from training and validation where documented.
 - Demo/synthetic data is used only for pipeline and golden-scenario checks, never as evidence of population-level performance.
 - Dataset and pretrained-model licences must be respected.
