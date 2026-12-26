@@ -76,6 +76,7 @@ Golden-scenario evaluation snapshot (synthetic regression cases; not real-world 
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security and responsible-use policy](SECURITY.md)
 - [Development roadmap](docs/ROADMAP.md)
+- [Recruiter demo guide](docs/PORTFOLIO_DEMO_GUIDE.md)
 
 ## Repository structure
 
