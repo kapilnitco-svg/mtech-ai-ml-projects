@@ -30,6 +30,7 @@ def inspect_change(change):
 
 def assess_risk(change):
     value = " ".join([change["title"], change["description"], *change["files"]])
+    value = re.sub(r"[_./-]+", " ", value)
     findings = [
         {"area": area, "severity": severity, "matched": re.findall(pattern, value, re.I)}
         for area, pattern, severity in RULES
