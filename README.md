@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml"><img src="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/smoke-checks.yml/badge.svg?branch=main" alt="Project checks"></a>
+  <a href="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/security-audit.yml"><img src="https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/workflows/security-audit.yml/badge.svg?branch=main" alt="Security audit"></a>
   <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-blue?logo=python" alt="Python 3.10 and 3.11">
   <img src="https://img.shields.io/badge/Focus-AI%20%7C%20ML%20%7C%20NLP%20%7C%20CV-informational" alt="AI ML NLP Computer Vision">
 </p>
@@ -76,6 +77,7 @@ Golden-scenario evaluation snapshot (synthetic regression cases; not real-world 
 - [Dataset and pretrained-model citations](CITATION.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security and responsible-use policy](SECURITY.md)
+- [Automated security audit notes](docs/SECURITY_AUDIT.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Recruiter demo guide](docs/PORTFOLIO_DEMO_GUIDE.md)
 
