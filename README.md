@@ -72,6 +72,7 @@ Golden-scenario evaluation snapshot (synthetic regression cases; not real-world 
 ## Project documentation
 
 - [Architecture diagrams](docs/architecture.md)
+- [Agentic architecture and safe integration roadmap](docs/AGENTIC_ARCHITECTURE.md)
 - [Dataset and pretrained-model citations](CITATION.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security and responsible-use policy](SECURITY.md)
