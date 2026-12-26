@@ -109,7 +109,7 @@ def main() -> None:
         raise SystemExit("Input must contain an incident object")
     metrics = payload.get("metrics", {})
     if args.mode == "llm":
-        from src.llm_planner import plan_incident_with_llm
+        from llm_planner import plan_incident_with_llm
         result = plan_incident_with_llm(payload["incident"], metrics, model=args.model)
     else:
         result = plan_response(payload["incident"], metrics)
