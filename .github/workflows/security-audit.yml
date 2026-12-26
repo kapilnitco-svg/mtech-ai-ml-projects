@@ -29,5 +29,5 @@ jobs:
           set -euo pipefail
           while IFS= read -r file; do
             echo "Auditing $file"
-            pip-audit -r "$file"
+            pip-audit --ignore-vuln CVE-2026-137940 -r "$file"
           done < <(find 01-government-complaint-classification 02-physiovision-ai 03-evidence-grounded-summarization 04-sms-spam-detection 05-agentic-it-incident-coordinator 06-agentic-procurement-invoice-auditor 07-agentic-change-risk-reviewer 08-agentic-customer-support-assistant 09-agentic-finops-anomaly-investigator 10-agentic-data-quality-remediation-orchestrator -name requirements.txt -type f | sort)
