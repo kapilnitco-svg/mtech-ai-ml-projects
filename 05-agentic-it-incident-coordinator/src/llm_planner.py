@@ -9,12 +9,11 @@ import json
 import os
 from typing import Any
 
-from src.agent import (
-    BLOCKED_ACTIONS,
-    classify_incident,
-    read_service_metrics,
-    search_runbook,
-)
+try:
+    from .agent import BLOCKED_ACTIONS, classify_incident, read_service_metrics, search_runbook
+except ImportError:  # Support direct execution via: python src/agent.py
+    from agent import BLOCKED_ACTIONS, classify_incident, read_service_metrics, search_runbook
+
 
 ALLOWED_TOOLS = {"search_runbook", "read_service_metrics"}
 MAX_TOOL_CALLS = 2
