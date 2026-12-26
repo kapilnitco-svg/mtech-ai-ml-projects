@@ -23,7 +23,7 @@ This repository contains exactly ten portfolio projects. Each project has its ow
 | 02 | [PhysioVision AI](02-physiovision-ai/) | Python, MediaPipe Pose, OpenCV, joint-angle logic | Prototype; participant-independent evaluation pending |
 | 03 | [Evidence-Grounded Summarization](03-evidence-grounded-summarization/) | Python, Sentence Transformers, MiniLM, FAISS, BART, ROUGE | Paper-aligned implementation; benchmark validation pending |
 | 04 | [SMS Spam Detection](04-sms-spam-detection/) | Python, scikit-learn, TF-IDF, Logistic Regression, AWS SAM | Held-out benchmark evaluated; deployment blueprint |
-| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, triage, runbook retrieval, metrics tools, approval gates | Unit/CLI checks; golden-scenario evaluation added |
+| 05 | [Agentic IT Incident Response Coordinator](05-agentic-it-incident-coordinator/) | Python, optional OpenAI Responses planner, allowlisted local tools, policy gates | Deterministic default + optional LLM tool planning; mocked safety tests |
 | 06 | [Agentic Procurement Invoice Auditor](06-agentic-procurement-invoice-auditor/) | Python, invoice validation, policy tools, exception routing | Unit/CLI checks; golden-scenario evaluation added |
 | 07 | [Agentic Change Risk Reviewer](07-agentic-change-risk-reviewer/) | Python, risk rules, validation planning, human review | Unit/CLI checks; golden-scenario evaluation added |
 | 08 | [Agentic Customer Support Triage Assistant](08-agentic-customer-support-assistant/) | Python, triage, local retrieval, privacy filter, safe drafting | Unit/CLI checks; golden-scenario evaluation added |
@@ -68,7 +68,7 @@ Golden-scenario evaluation snapshot (synthetic regression cases; not real-world 
 - SMS accuracy and macro F1 are high, but spam precision is lower; inspect false positives before deployment.
 - PhysioVision should be evaluated with repetition-count MAE, agreement, and landmark visibility—not generic classification accuracy. It is an educational prototype, not a medical device.
 - ROUGE measures lexical overlap with reference summaries; lexical evidence overlap is not proof of factual correctness.
-- Agentic projects 05–10 are deterministic local-first MVPs. Their rule-based evaluation does not measure LLM reasoning or live integration reliability.
+- Project 05 has an optional OpenAI Responses-based planner that selects only allowlisted local read-only tools; the default remains deterministic. Projects 06–10 remain deterministic local-first workflows. Synthetic regression scores do not measure LLM reasoning or live integration reliability.
 
 ## Project documentation
 
