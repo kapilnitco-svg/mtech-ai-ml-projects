@@ -12,7 +12,7 @@ def main():
     parsed = urlparse(URL)
     if parsed.scheme != "https" or parsed.hostname != "zenodo.org":
         raise SystemExit("Dataset URL must use HTTPS and the approved zenodo.org host")
-    with urlopen(URL, timeout=60) as response:  # nosec B310: fixed, allowlisted HTTPS Zenodo URL; no user input.
+    with urlopen(URL, timeout=60) as response:  # nosec B310
         raw = response.read().decode("utf-8-sig")
     # REHAB26 Segmentation.csv is semicolon-delimited, not comma-delimited.
     rows = list(csv.DictReader(raw.splitlines(), delimiter=";"))
