@@ -96,10 +96,15 @@ mtech-ai-ml-projects/
 ├── 09-agentic-finops-anomaly-investigator/
 ├── 10-agentic-data-quality-remediation-orchestrator/
 ├── scripts/
-│   └── evaluate_agentic.py
+│   ├── evaluate_agentic.py
+│   └── check_portfolio_structure.py
 ├── .github/workflows/
-│   └── smoke-checks.yml
+│   ├── smoke-checks.yml
+│   └── security-audit.yml
 └── docs/
+    ├── AGENTIC_ARCHITECTURE.md
+    ├── PORTFOLIO_DEMO_GUIDE.md
+    ├── SECURITY_AUDIT.md
     └── ROADMAP.md
 ```
 
