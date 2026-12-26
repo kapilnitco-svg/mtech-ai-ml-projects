@@ -1,0 +1,14 @@
+[
+  {
+    "indicator": "198.51.100.24",
+    "type": "ip",
+    "confidence": "high",
+    "label": "known test-bad host"
+  },
+  {
+    "indicator": "203.0.113.8",
+    "type": "ip",
+    "confidence": "medium",
+    "label": "suspicious test host"
+  }
+]
