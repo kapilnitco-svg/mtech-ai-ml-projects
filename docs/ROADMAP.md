@@ -93,3 +93,24 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [x] Add example, setup documentation and unit tests.
 - [ ] Verify GitHub Actions tests and CLI run.
 - [ ] Add warehouse/lineage integration only after access and data-governance review.
+
+
+## 11. Agentic Security Alert Triage & Threat-Intel Correlator
+
+- [x] Validate alert schema and reject malformed events.
+- [x] Correlate indicators against a local sample IOC feed.
+- [x] Score alert priority and retrieve event-specific analyst playbooks.
+- [x] Deduplicate alert IDs and route high-risk cases for analyst review.
+- [x] Enforce recommendation-only behavior; no containment actions.
+- [x] Add examples, setup documentation, and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
+
+## 12. Agentic Release Readiness & Deployment Gatekeeper
+
+- [x] Validate release manifest and required check evidence.
+- [x] Evaluate test, security, migration, rollback, and owner-approval gates.
+- [x] Retrieve environment-specific release policy checklist.
+- [x] Route blockers and warnings to release-manager review.
+- [x] Enforce no-deployment behavior; human approval remains mandatory.
+- [x] Add example, setup documentation, and unit tests.
+- [ ] Verify GitHub Actions tests and CLI run.
