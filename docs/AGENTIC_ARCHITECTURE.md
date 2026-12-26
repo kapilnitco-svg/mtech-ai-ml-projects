@@ -1,6 +1,6 @@
 # Agentic Projects: Architecture and Extension Plan
 
-Projects 05–10 use a consistent, inspectable workflow pattern. The current implementations are **deterministic local-first agentic workflow prototypes**: specialist stages, local/mock tools, explicit routing, traces, and human-approval boundaries. They are not represented as LLM-powered autonomous agents or production integrations.
+Projects 05–10 use a consistent, inspectable workflow pattern. Project 05 now has an **optional LLM planner** that selects from a strict allowlist of local read-only tools; its default mode remains deterministic. Projects 06–10 are deterministic local-first workflow prototypes. None is represented as a production integration or an autonomous system that can execute high-impact actions.
 
 ## Shared execution pattern
 
@@ -22,7 +22,7 @@ flowchart TD
 
 | Project | Specialist stages | Tools/evidence | Safety boundary |
 |---|---|---|---|
-| 05 – IT Incident Coordinator | Intake, severity triage, runbook selection, response planning | Local runbook and mock observability metrics | No production action; high/critical incidents require on-call review |
+| 05 – IT Incident Coordinator | Policy severity classification; optional LLM tool selection; response planning | Local runbook and mock observability metrics; allowlisted read-only tool registry | No production action; high/critical incidents require on-call review |
 | 06 – Procurement Invoice Auditor | Invoice validation, arithmetic reconciliation, vendor policy, duplicate check, routing | Local vendor policy and known-invoice list | Never approves or sends payment; exceptions go to human review |
 | 07 – Change Risk Reviewer | Change intake, security/database/deployment risk, validation planning | Deterministic risk rules and declared test/file lists | High-risk or untested changes are held; no code is deployed |
 | 08 – Customer Support Assistant | PII redaction, category triage, knowledge retrieval, reply drafting | Local knowledge base | Draft only; no message sent, no refund promised, sensitive cases escalated |
@@ -53,7 +53,7 @@ Any external adapter must implement a narrow, testable contract:
 ## Roadmap to stronger agentic capability
 
 1. Keep deterministic policy and safety checks as the final authority.
-2. Add an optional LLM planner behind a provider interface, with structured outputs and explicit tool allowlists.
+2. Extend Project 05's optional Responses API planner pattern to other agentic projects only after mocked tests, structured output validation, and explicit tool allowlists are in place.
 3. Let the planner propose tool calls; validate every proposed call against a schema and policy before execution.
 4. Add read-only real adapters one at a time, beginning with a sandbox or mock endpoint.
 5. Evaluate planner outputs against expanded, independently reviewed scenarios and adversarial inputs.
