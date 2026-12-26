@@ -127,3 +127,15 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 ## Evaluation policy
 
 Golden-scenario scores are regression evidence for the current deterministic rules only. They are not estimates of production accuracy. Never describe synthetic scenario agreement as model accuracy or generalization performance. Every published result must include dataset source, sample count, split or scenario construction, metric definition, and limitations.
+
+## Portfolio quality upgrade
+
+- [x] Preserve and automatically verify the exact ten-project structure.
+- [x] Add recruiter-facing run commands and a five-minute demo walkthrough.
+- [x] Harden Projects 05–10 with additional schema, numeric, privacy, and edge-case tests.
+- [x] Add Bandit medium/high-severity static scanning and pip-audit across base and optional dependency manifests.
+- [x] Add a documented, narrowly scoped exception for the current Pillow ImageMath CVE in the two image-dependent projects; revisit when an installable upstream fix is available.
+- [x] Add an optional LLM planner to Project 05 with a strict allowlist of local read-only tools and mocked safety tests.
+- [ ] Complete and review the latest GitHub Actions smoke, benchmark, and security runs.
+- [ ] Extend optional LLM planning to other agentic projects only after separate tool contracts, cost controls, adversarial tests, and human approval gates are validated.
+- [ ] Add real read-only integrations one at a time after credentials, privacy, and access scope are approved.
