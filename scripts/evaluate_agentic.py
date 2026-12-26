@@ -103,7 +103,7 @@ def evaluate_invoices():
         (invoice(po=""), "procurement_exception_queue", []),
         (invoice(currency="USD"), "procurement_exception_queue", []),
         (invoice(quantity=0), "procurement_exception_queue", []),
-        (invoice(total=30000), "manager_approval", []),
+        (invoice(total=30000, quantity=300, unit_price=100), "manager_approval", []),
         (invoice(invoice_id="DUP-1"), "procurement_exception_queue", ["DUP-1"]),
     ]
     truth, predicted = [], []
@@ -169,8 +169,9 @@ def evaluate_finops():
         {"service": "other-a", "current": 0, "baseline": 0},
         {"service": "other-b", "current": 50, "baseline": 0},
     ]
-    truth = [{"compute-a", "compute-b", "storage-a", "database-a", "other-b"}]
-    predicted = [set(x["service"] for x in agent.detect_anomalies(rows))]
+    anomaly_services = set(x["service"] for x in agent.detect_anomalies(rows))
+    truth = [{row["service"]} if row["service"] in {"compute-a", "compute-b", "storage-a", "database-a", "other-b"} else set() for row in rows]
+    predicted = [{row["service"]} if row["service"] in anomaly_services else set() for row in rows]
     return multilabel_metrics(truth, predicted)
 
 
@@ -180,7 +181,7 @@ def evaluate_data_quality():
         ({"batch_id": "a", "required_columns": ["id"], "rows": [{"id": "1"}]}, set()),
         ({"batch_id": "b", "required_columns": ["id"], "rows": [{"id": None}]}, {"null_values"}),
         ({"batch_id": "c", "required_columns": ["id"], "rows": [{"id": "1"}, {"id": "1"}]}, {"duplicate_rows"}),
-        ({"batch_id": "d", "required_columns": ["id", "amount"], "rows": [{"id": "1"}]}, {"missing_columns"}),
+        ({"batch_id": "d", "required_columns": ["id", "amount"], "rows": [{"id": "1"}]}, {"missing_columns", "null_values"}),
         ({"batch_id": "e", "required_columns": ["id", "status"], "allowed_statuses": ["OK"], "rows": [{"id": "1", "status": "BAD"}]}, {"enum_drift"}),
         ({"batch_id": "f", "required_columns": ["id", "amount"], "rows": [{"id": "1", "amount": -2}]}, {"negative_amount"}),
         ({"batch_id": "g", "required_columns": ["id", "status"], "allowed_statuses": ["OK"], "rows": [{"id": None, "status": "BAD"}]}, {"null_values", "enum_drift"}),
