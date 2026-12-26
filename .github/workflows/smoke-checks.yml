@@ -192,24 +192,16 @@ jobs:
       - run: cd 10-agentic-data-quality-remediation-orchestrator && python -m pytest -q tests
       - run: cd 10-agentic-data-quality-remediation-orchestrator && python src/agent.py --input examples/batch.json
 
-  agentic-security-alert-triage:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r 11-agentic-security-alert-triage/requirements.txt
-      - run: cd 11-agentic-security-alert-triage && python -m pytest -q tests
-      - run: cd 11-agentic-security-alert-triage && python src/agent.py --alerts examples/alerts.json --feed examples/ioc_feed.json
 
-  agentic-release-readiness:
+  agentic-golden-scenario-evaluation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r 12-agentic-release-readiness-gatekeeper/requirements.txt
-      - run: cd 12-agentic-release-readiness-gatekeeper && python -m pytest -q tests
-      - run: cd 12-agentic-release-readiness-gatekeeper && python src/agent.py --input examples/release.json
+      - run: python scripts/evaluate_agentic.py --output artifacts/agentic_evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agentic-golden-scenario-evaluation
+          path: artifacts/agentic_evaluation.json
