@@ -1,0 +1,29 @@
+[
+  {
+    "id": "AL-1001",
+    "source": "endpoint",
+    "asset": "workstation-17",
+    "event": "suspicious_process",
+    "indicator": "198.51.100.24",
+    "count": 4,
+    "criticality": "high"
+  },
+  {
+    "id": "AL-1002",
+    "source": "firewall",
+    "asset": "gateway-02",
+    "event": "repeated_connection",
+    "indicator": "203.0.113.8",
+    "count": 19,
+    "criticality": "medium"
+  },
+  {
+    "id": "AL-1003",
+    "source": "identity",
+    "asset": "user-42",
+    "event": "failed_login_burst",
+    "indicator": "",
+    "count": 12,
+    "criticality": "medium"
+  }
+]
