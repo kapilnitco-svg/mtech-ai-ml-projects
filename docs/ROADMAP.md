@@ -41,7 +41,25 @@ This roadmap tracks implementation and validation work. A milestone is marked co
 - [ ] Validate a deployed endpoint only after explicit AWS setup and approval.
 - [ ] Add monitoring guidance for drift and false-positive review.
 
-## 5. Agentic IT Incident Response Coordinator\n\n- [x] Implement incident severity triage and local runbook retrieval.\n- [x] Add mock metrics tool and response planning orchestration.\n- [x] Add human-approval gate and recommendation-only safety behavior.\n- [x] Add example input, setup documentation, and unit tests.\n- [x] Verify GitHub Actions test and CLI run.\n- [ ] Add authenticated read-only observability/ticketing adapters only after access and security review.\n\n## 6. Agentic Procurement Invoice Auditor\n\n- [x] Implement invoice schema checks and line-item recalculation.\n- [x] Add local vendor-policy lookup and duplicate invoice check.\n- [x] Add exception routing and payment safety boundary.\n- [x] Add example input, setup documentation, and unit tests.\n- [x] Verify GitHub Actions test and CLI run.\n- [ ] Add secure document ingestion and ERP read-only integration after policy review.\n\n## Repository-wide quality
+## 5. Agentic IT Incident Response Coordinator
+
+- [x] Implement incident severity triage and local runbook retrieval.
+- [x] Add mock metrics tool and response planning orchestration.
+- [x] Add human-approval gate and recommendation-only safety behavior.
+- [x] Add example input, setup documentation, and unit tests.
+- [x] Verify GitHub Actions test and CLI run.
+- [ ] Add authenticated read-only observability/ticketing adapters only after access and security review.
+
+## 6. Agentic Procurement Invoice Auditor
+
+- [x] Implement invoice schema checks and line-item recalculation.
+- [x] Add local vendor-policy lookup and duplicate invoice check.
+- [x] Add exception routing and payment safety boundary.
+- [x] Add example input, setup documentation, and unit tests.
+- [x] Verify GitHub Actions test and CLI run.
+- [ ] Add secure document ingestion and ERP read-only integration after policy review.
+
+## Repository-wide quality
 
 - [x] Separate project folders and setup instructions.
 - [x] Add GitHub Actions smoke checks and selected evaluation jobs.
@@ -95,22 +113,17 @@ Never invent metrics or tune against the final test set. Report dataset, split s
 - [ ] Add warehouse/lineage integration only after access and data-governance review.
 
 
-## 11. Agentic Security Alert Triage & Threat-Intel Correlator
 
-- [x] Validate alert schema and reject malformed events.
-- [x] Correlate indicators against a local sample IOC feed.
-- [x] Score alert priority and retrieve event-specific analyst playbooks.
-- [x] Deduplicate alert IDs and route high-risk cases for analyst review.
-- [x] Enforce recommendation-only behavior; no containment actions.
-- [x] Add examples, setup documentation, and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+## Agentic evaluation quality gate (Projects 05–10)
 
-## 12. Agentic Release Readiness & Deployment Gatekeeper
+- [x] Add hand-labelled golden scenarios for severity, invoice routing, change risk, and support category.
+- [x] Add labelled multi-label scenarios for FinOps anomalies and data-quality defects.
+- [x] Report exact-match accuracy and macro precision/recall/F1 for single-label tasks.
+- [x] Report micro precision/recall/F1 and exact-match accuracy for multi-label tasks.
+- [ ] Review the first CI-generated metrics artifact and correct any scenario/expectation mismatch.
+- [ ] Expand scenario coverage with boundary cases and independently reviewed labels.
+- [ ] Add representative, de-identified real-world evaluation data before making production accuracy claims.
 
-- [x] Validate release manifest and required check evidence.
-- [x] Evaluate test, security, migration, rollback, and owner-approval gates.
-- [x] Retrieve environment-specific release policy checklist.
-- [x] Route blockers and warnings to release-manager review.
-- [x] Enforce no-deployment behavior; human approval remains mandatory.
-- [x] Add example, setup documentation, and unit tests.
-- [ ] Verify GitHub Actions tests and CLI run.
+## Evaluation policy
+
+Golden-scenario scores are regression evidence for the current deterministic rules only. They are not estimates of production accuracy. Never describe synthetic scenario agreement as model accuracy or generalization performance. Every published result must include dataset source, sample count, split or scenario construction, metric definition, and limitations.
