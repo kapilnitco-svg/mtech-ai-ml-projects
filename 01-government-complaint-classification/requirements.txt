@@ -3,4 +3,3 @@ scikit-learn>=1.5,<2
 joblib>=1.4,<2
 streamlit>=1.38,<2
 matplotlib>=3.9,<4
-Pillow>=13.1.0,<14  # Security floor: fixes CVE-2026-137940
