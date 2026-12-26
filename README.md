@@ -48,6 +48,19 @@ Projects 05–10 now have a reproducible labelled golden-scenario evaluation scr
 
 **Interpretation:** These cases are synthetic, hand-labelled regression scenarios designed to measure whether the current deterministic rules match explicit expected outcomes. Their scores are not estimates of real-world accuracy, and passing this suite does not establish production readiness. The workflow publishes the JSON metrics as a GitHub Actions artifact. Review the sample count and per-class results before interpreting any percentage.
 
+Latest CI golden-scenario results (run 133):
+
+| Agentic project | Labelled scenarios | Measured result |
+|---|---:|---:|
+| IT incident severity | 12 | 100% exact-match accuracy; macro F1 1.00 |
+| Procurement invoice routing | 10 | 100% exact-match accuracy; macro F1 1.00 |
+| Change risk classification | 10 | 100% exact-match accuracy; macro F1 1.00 |
+| Customer support category | 12 | 100% exact-match accuracy; macro F1 1.00 |
+| FinOps anomaly detection | 10 service records | 100% exact-match accuracy; micro F1 1.00 |
+| Data-quality issue detection | 8 batches | 100% exact-match accuracy; micro F1 1.00 |
+
+[Download/view the CI evaluation artifact](https://github.com/kapilnitco-svg/mtech-ai-ml-projects/actions/runs/51968700397/artifacts/17920276492).
+
 ### Important limitations
 
 - Complaint classification uses NYC complaint type/descriptor fields and responding agency labels. It is a US benchmark, not Indian free-form complaint data.
