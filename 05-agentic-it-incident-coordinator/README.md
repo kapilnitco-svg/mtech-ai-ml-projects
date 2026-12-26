@@ -37,6 +37,24 @@ pip install -r requirements.txt
 python src/agent.py --input examples/incident.json
 ```
 
+### Optional LLM-directed tool planning
+
+The default remains deterministic and free of API calls. To try the optional LLM planner, install its separate dependency and configure your own API key:
+
+```bash
+pip install -r requirements-llm.txt
+# macOS/Linux
+export OPENAI_API_KEY="your-key"
+# Windows PowerShell
+$env:OPENAI_API_KEY="your-key"
+
+python src/agent.py --mode llm --input examples/incident.json
+```
+
+The optional planner uses the OpenAI Responses API. It may select only two local, read-only tools: `search_runbook` and `read_service_metrics`. Tool names and arguments are validated before execution. Policy-based severity remains authoritative, and the result is always recommendation-only. No shell, ticketing, monitoring, or production remediation tool is exposed.
+
+Set `OPENAI_MODEL` to choose a different model, or pass `--model`. API usage may incur charges; no key is needed for the default mode or the mocked unit tests. Never commit the key.
+
 ## Tests
 
 ```bash
