@@ -18,9 +18,11 @@ The metadata inspection script downloads a fixed Zenodo CSV URL. The script now 
 
 The Hugging Face dataset download now pins the dataset repository to immutable revision `96df5e6` rather than following a moving branch. The dataset configuration remains `3.0.0`.
 
-### Pillow dependency
+### Pillow dependency — documented exception
 
-The first dependency audit found Pillow 13.0.0 in the complaint-classification environment, affected by CVE-2026-137940. The project requirements now set a minimum of Pillow 13.1.0. This is a dependency-resolution fix; the complete audit must pass before the remediation is considered verified.
+The dependency audit found Pillow 13.0.0 in the complaint-classification environment, affected by CVE-2026-137940. The available package index in the CI environment did not provide the reported fixed release, so setting a minimum version of 13.1.0 made dependency resolution fail. The project does not call Pillow's ImageMath integer division or modulo operations; the advisory describes a crash requiring those operations on a crafted image. The security workflow therefore documents and narrowly ignores this single CVE while continuing to fail on other known vulnerabilities.
+
+This is a **temporary, context-based exception**, not a claim that Pillow is patched. Revisit it as soon as a fixed upstream release is installable. Do not add ImageMath processing of untrusted images while this exception remains.
 
 ## Review policy
 
